@@ -6,6 +6,10 @@ const BRAND = 'LIBRARY OF PHILIA';
 
 export const PAGES = [
   { url: '/index.php', mustContain: [BRAND], mustNotContain: ['flag-icon', 'google.com/maps'] },
+  // Task 3: navbar + footer
+  { url: '/index.php',
+    mustContain: ['Beranda', 'Informasi', 'Berita', 'Bantuan', 'Pustakawan', 'Area Anggota', 'Didukung oleh SLiMS'],
+    mustNotContain: ['select_lang=', 'Keep SLiMS Alive', 'Senayan Developer Community'] },
   { url: '/index.php?search=search&keywords=linux', mustContain: [BRAND] },
   { url: '/index.php?p=show_detail&id=2', mustContain: [BRAND] },
   { url: '/index.php?p=member', mustContain: [BRAND] },
