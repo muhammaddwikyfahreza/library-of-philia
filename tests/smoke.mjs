@@ -21,6 +21,9 @@ export const PAGES = [
     mustContain: ['Bintang-bintang belum menemukan jawabannya'], mustNotContain: ['<script>alert(1)</script>'] },
   { url: '/index.php?search=search&keywords=%22' + 'a'.repeat(200), mustContain: ['Bintang-bintang belum menemukan jawabannya'] },
   { url: '/index.php?search=search&keywords=linux', mustContain: ['ph-hasil', 'Linux In a Nutshell'] },
+  // Task 6: detail
+  { url: '/index.php?p=show_detail&id=2', mustContain: ['Linux In a Nutshell', 'bookMarkBook', 'ph-detail'] },
+  { url: '/index.php?p=show_detail&id=99999', status: 404, mustContain: [BRAND] },
   { url: '/index.php?search=search&keywords=linux', mustContain: [BRAND] },
   { url: '/index.php?p=show_detail&id=2', mustContain: [BRAND] },
   { url: '/index.php?p=member', mustContain: [BRAND] },
