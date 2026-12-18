@@ -91,20 +91,20 @@ function biblio_list_format($dbs, $biblio_detail, $n, $settings = array(), &$ret
         }
         foreach ($_authors as $a) {
             $a = trim($a);
-            $_authors_string .= '<a href="index.php?author='.urlencode($a).'&search=Search" itemprop="name" property="name" class="btn btn-outline-secondary btn-rounded">'.$a.'</a>';
+            $_authors_string .= '<a href="index.php?author='.urlencode($a).'&search=Search" itemprop="name" property="name" class="ph-chip">'.$a.'</a>';
         }
     }
 
     if (($_POST['view'] ?? $_SESSION['LIST_VIEW'] ?? 'list') === 'list'):
 
-        $output .= '<div id="card-' . $biblio_id . '" class="card item border-0 elevation-1 mb-6">';
+        $output .= '<article id="card-' . $biblio_id . '" class="card item ph-item mb-4">';
         $output .= '<div class="card-body">';
         $output .= '<div class="row">';
         $output .= '<div class="col-12 col-md-2">';
-        $output .= '<img loading="lazy" src="'.$thumb_url.'" alt="cover" class="img-fluid rounded '.($availability > 0 ?: 'not-available').'" title="' . ($availability > 0 ?:  __('Items is not available')) . '"/>';
+        $output .= '<img loading="lazy" src="'.$thumb_url.'" alt="" class="img-fluid ph-item-sampul '.($availability > 0 ?: 'not-available').'" title="' . ($availability > 0 ?:  __('Items is not available')) . '"/>';
         $output .= '</div>'; // -- close col-2
         $output .= '<div class="col-8">';
-        $output .= '<h5><a title="'.__('View record detail description for this title').'" class="card-link text-dark" href="'.$detail_url.'">'.stripslashes(addEllipsis($title, 80)).'</a></h5>';
+        $output .= '<h3 class="ph-item-judul"><a title="Lihat detail kisah ini" href="'.$detail_url.'">'.stripslashes(addEllipsis($title, 80)).'</a></h3>';
         $output .= createButton($biblio_id, $biblio_detail['title']);
         $output .= '<div class="d-flex authors flex-wrap py-2">';
         $output .= $_authors_string;
@@ -116,25 +116,25 @@ function biblio_list_format($dbs, $biblio_detail, $n, $settings = array(), &$ret
         $output .= '<div class="card availability cursor-pointer">';
         $output .= '<div class="card-body pt-3 pb-2 px-1">';
         $output .= '<div class="d-flex availability-content flex-column">';
-        $output .= '<span class="label">'.__('Availability').'</span>';
+        $output .= '<span class="label">Tersedia</span>';
         $output .= '<span class="value '.$class_avail.'">'.$availability.'</span>';
         $output .= '</div>'; // -- close d-flex flex-column
         $output .= '<div class="add-to-chart add-to-chart-button align-items-center justify-content-center flex-column" data-biblio="'.$biblio_id.'">';
-        $output .= '<span class="label">'. __('Add to basket') .'</span>';
-        $output .= '<span class="value"><i class="fas fa-plus"></i></span>';
+        $output .= '<span class="label">Tambah ke keranjang</span>';
+        $output .= '<span class="value"><i class="fas fa-plus" aria-hidden="true"></i></span>';
         $output .= '</div>'; // -- close d-flex flex-column
         $output .= '</div>'; // -- close card-body pt-3 pb-2 px-1
         $output .= '</div>'; // -- close card availability
         //  $output .= '<a class="btn btn-outline-primary btn-block mt-2 btn-sm" href="'.$detail_url.'">'.__('View Detail').'</a>';
-        $output .= '<a class="btn btn-outline-secondary btn-block mt-2 btn-sm" href="'.$detail_url.'&MARC=true" title="Download detail data in MARC" target="_blank">'.__('MARC Download').'</a>';
-        $output .= '<a class="btn btn-outline-secondary btn-block mt-2 btn-sm openPopUp citationLink" href="'.$cite_url.'" title="'.str_replace('{title}', substr($title, 0, 50) , __('Citation for: {title}')).'" target="_blank">'.__('Cite').'</a>';
+        $output .= '<a class="btn btn-outline-secondary btn-block mt-2 btn-sm" href="'.$detail_url.'&MARC=true" title="Unduh data detail dalam format MARC" target="_blank">Unduh MARC</a>';
+        $output .= '<a class="btn btn-outline-secondary btn-block mt-2 btn-sm openPopUp citationLink" href="'.$cite_url.'" title="'.str_replace('{title}', substr($title, 0, 50) , __('Citation for: {title}')).'" target="_blank">Sitasi</a>';
         $output .= '</div>'; // -- close col-2
         $output .= '</div>'; // -- close row
         if ($i > 0 && $expand) {
-            $output .= '<div class="expand"><a id="btn-expand-'.$biblio_id.'" class="flex justify-center text-decoration-none py-2" data-toggle="collapse" href="#expand-'.$biblio_id.'" role="button" aria-expanded="false" aria-controls="expand-'.$biblio_id.'"><i class="fas fa-angle-double-down"></i></a></div>';
+            $output .= '<div class="expand"><a id="btn-expand-'.$biblio_id.'" class="flex justify-center text-decoration-none py-2" data-toggle="collapse" href="#expand-'.$biblio_id.'" role="button" aria-expanded="false" aria-controls="expand-'.$biblio_id.'"><i class="fas fa-angle-double-down" aria-hidden="true"></i><span class="sr-only">Tampilkan rincian</span></a></div>';
         }
         $output .= '</div>';
-        $output .= '</div>';
+        $output .= '</article>';
 
     else:
 
@@ -144,21 +144,21 @@ function biblio_list_format($dbs, $biblio_detail, $n, $settings = array(), &$ret
         $title_cite = str_replace('{title}', substr($title, 0, 50) , __('Citation for: {title}'));
         $output .= <<<HTML
 <div class="grid-item--menu dropdown">
-    <a class="dropdown-toggle" role="button" data-toggle="dropdown" aria-expanded="false" data-display="static">
+    <a class="dropdown-toggle" role="button" href="#" aria-label="Menu" data-toggle="dropdown" aria-expanded="false" data-display="static">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots-vertical" viewBox="0 0 16 16">
             <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
         </svg>
     </a>
     <div class="dropdown-menu dropdown-menu-right text-sm">
-        <a class="dropdown-item text-left px-3" href="{$detail_url}&MARC=true">{$__('MARC Download')}</a>
-        <a class="dropdown-item text-left px-3 openPopUp citationLink" href="{$cite_url}" title="{$title_cite}">{$__('Cite')}</a>
+        <a class="dropdown-item text-left px-3" href="{$detail_url}&MARC=true">Unduh MARC</a>
+        <a class="dropdown-item text-left px-3 openPopUp citationLink" href="{$cite_url}" title="{$title_cite}">Sitasi</a>
         <div class="dropdown-divider"></div>
-        <a class="dropdown-item text-left px-3 add-to-chart-button" data-biblio="{$biblio_id}" href="#">{$__('Add to basket')}</a>
+        <a class="dropdown-item text-left px-3 add-to-chart-button" data-biblio="{$biblio_id}" href="#">Tambah ke keranjang</a>
     </div>
 </div>
 HTML;
-        $output .= '<div class="p-5 flex justify-center items-center bg-grey-light">';
-        $output .= '<img loading="lazy" src="'.$thumb_url.'" class="img-fluid img-thumbnail shadow '.($availability > 0 ?: 'not-available').'" title="' . ($availability > 0 ?:  __('Items is not available')) . '"/>';
+        $output .= '<div class="ph-grid-sampul">';
+        $output .= '<img loading="lazy" alt="" src="'.$thumb_url.'" class="img-fluid img-thumbnail '.($availability > 0 ?: 'not-available').'" title="' . ($availability > 0 ?:  __('Items is not available')) . '"/>';
         $output .= '</div>';
         $output .= '<div class="card-body p-2">';
         $output .= '<a href="'.$detail_url.'" class="text-sm text-decoration-none grid-item--title m-0">'.$title.'</a>';
@@ -166,7 +166,7 @@ HTML;
         $output .= '<ul class="list-group list-group-flush">';
         $output .= $grid_item_content;
         if ($availability < 1) {
-            $output .= '<li class="list-group-item text-danger"><span></span><span class="text-center">'.__('Item Not Available').'</span></li>';
+            $output .= '<li class="list-group-item text-danger"><span></span><span class="text-center">Sedang tidak tersedia</span></li>';
         }
         $output .= '</ul>';
         $output .= '</div>';
