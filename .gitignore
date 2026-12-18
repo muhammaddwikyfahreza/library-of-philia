@@ -1,0 +1,4 @@
+slims/
+.superpowers/
+.playwright-mcp/
+dist/*.zip
