@@ -1,106 +1,73 @@
 <?php
-# @Author: Waris Agung Widodo <user>
-# @Date:   2018-01-23T11:27:04+07:00
-# @Email:  ido.alit@gmail.com
-# @Filename: _home.php
-# @Last modified by:   user
-# @Last modified time: 2018-01-26T18:43:45+07:00
+/**
+ * Philia: beranda "Langit Para Titan"
+ * Seksi koleksi tetap mengikuti opsi tema di admin (classic_popular_collection, dst.).
+ */
 
+$ph_topics = [
+  ['callnumber' => 8, 'icon' => 'sastra', 'text' => 'Sastra'],
+  ['callnumber' => 3, 'icon' => 'sosial', 'text' => 'Ilmu Sosial'],
+  ['callnumber' => 6, 'icon' => 'terapan', 'text' => 'Ilmu Terapan'],
+  ['callnumber' => 7, 'icon' => 'seni', 'text' => 'Seni &amp; Rekreasi'],
+];
 ?>
 
-<section id="section1 container-fluid">
+<section id="section1" class="ph-hero">
     <header class="c-header">
-        <div class="mask"></div>
-      <?php
-      // ------------------------------------------------------------------------
-      // include navbar
-      // ------------------------------------------------------------------------
-      include '_navbar.php'; ?>
+      <?php include '_navbar.php'; ?>
     </header>
-  <?php
-  // --------------------------------------------------------------------------
-  // include search form part
-  // --------------------------------------------------------------------------
-  include '_search-form.php'; ?>
+    <div class="ph-hero-isi container">
+        <p class="ph-judul ph-hero-nama" aria-hidden="true"><?php echo htmlspecialchars(mb_strtoupper($sysconf['library_name'])); ?></p>
+        <p class="ph-sub ph-hero-tagline">Di bawah langit para Titan, setiap kisah menunggu untuk dibaca.</p>
+    </div>
+  <?php include '_search-form.php'; ?>
 </section>
 
 <div id="slims-home">
-<section class="mt-5 container">
-    <h4 class="text-secondary text-center text-thin mt-5 mb-4"><?php echo __('Select the topic you are interested in'); ?></h4>
-    <ul class="topic d-flex flex-wrap justify-content-center px-0">
-        <li class="d-flex justify-content-center align-items-center m-2">
-            <a href="index.php?callnumber=8&search=search" class="d-flex flex-column">
-                <img src="<?php echo assets('images/8-books.png'); ?>" width="80" class="mb-3 mx-auto"/>
-                <?php echo __('Literature'); ?>
-            </a>
-        </li>
-        <li class="d-flex justify-content-center align-items-center m-2">
-            <a href="index.php?callnumber=3&search=search" class="d-flex flex-column">
-                <img src="<?php echo assets('images/3-diploma.png'); ?>" width="80" class="mb-3 mx-auto"/>
-                <?php echo __('Social Sciences'); ?>
-            </a>
-        </li>
-        <li class="d-flex justify-content-center align-items-center m-2">
-            <a href="index.php?callnumber=6&search=search" class="d-flex flex-column">
-                <img src="<?php echo assets('images/6-blackboard.png'); ?>" width="80" class="mb-3 mx-auto"/>
-                <?php echo __('Applied Sciences'); ?>
-            </a>
-        </li>
-        <li class="d-flex justify-content-center align-items-center m-2">
-            <a href="index.php?callnumber=7&search=search" class="d-flex flex-column">
-                <img src="<?php echo assets('images/7-quill.png'); ?>" width="80" class="mb-3 mx-auto"/>
-                <?php echo __('Art & Recreation'); ?>
-            </a>
-        </li>
-        <li class="d-flex justify-content-center align-items-center m-2">
-            <a href="javascript:void(0)" class="d-flex flex-column" data-toggle="modal" data-target="#exampleModal">
-                <img src="<?php echo assets('images/icon/grid_icon.png'); ?>" width="80"
-                     class="mb-3 mx-auto"/>
-                <?php echo __('see more..'); ?>
-            </a>
-        </li>
-    </ul>
-</section>
+    <section class="container ph-seksi">
+        <h2 class="ph-seksi-judul text-center">Pilih rasi yang ingin kau telusuri</h2>
+        <div class="ph-garis" aria-hidden="true"></div>
+        <ul class="ph-topik">
+          <?php foreach ($ph_topics as $t) : ?>
+            <li>
+                <a href="index.php?callnumber=<?= $t['callnumber'] ?>&search=search">
+                    <img src="<?= assets('images/topik/' . $t['icon'] . '.svg'); ?>" width="64" height="64" alt=""/>
+                    <span><?= $t['text'] ?></span>
+                </a>
+            </li>
+          <?php endforeach; ?>
+            <li>
+                <a href="javascript:void(0)" data-toggle="modal" data-target="#exampleModal">
+                    <img src="<?= assets('images/topik/lainnya.svg'); ?>" width="64" height="64" alt=""/>
+                    <span>Rasi lainnya…</span>
+                </a>
+            </li>
+        </ul>
+    </section>
 
-<?php if ($sysconf['template']['classic_popular_collection']) : ?>
-<section class="mt-5 container">
-    <h4 class=" mb-4">
-        <?php echo __('Popular among our collections'); ?>
-        <br>
-        <small class="subtitle-section"><?php echo __('Our library\'s line of collection that have been favoured by our users were shown here. Look for them. Borrow them. Hope you also like them');?></small>
-    </h4>
+  <?php if ($sysconf['template']['classic_popular_collection']) : ?>
+    <section class="container ph-seksi">
+        <h2 class="ph-seksi-judul">Gulungan yang Paling Dicari</h2>
+        <p class="ph-sub ph-seksi-sub">Kisah yang paling sering dipinjam para penjelajah.</p>
+        <slims-group-subject url="index.php?p=api/subject/popular"></slims-group-subject>
+        <slims-collection url="index.php?p=api/biblio/popular"></slims-collection>
+    </section>
+  <?php endif; ?>
 
-    <slims-group-subject url="index.php?p=api/subject/popular"></slims-group-subject>
-    <slims-collection url="index.php?p=api/biblio/popular"></slims-collection>
+  <?php if ($sysconf['template']['classic_new_collection']) : ?>
+    <section class="container ph-seksi">
+        <h2 class="ph-seksi-judul">Baru Tiba dari Cakrawala</h2>
+        <p class="ph-sub ph-seksi-sub">Koleksi yang baru saja dicatat ke dalam arsip.</p>
+        <slims-group-subject url="index.php?p=api/subject/latest"></slims-group-subject>
+        <slims-collection url="index.php?p=api/biblio/latest"></slims-collection>
+    </section>
+  <?php endif; ?>
 
-</section>
-<?php endif; ?>
-
-<?php if ($sysconf['template']['classic_new_collection']) : ?>
-<section class="mt-5 container">
-    <h4 class=" mb-4">
-        <?php echo __('New collections + updated');?>
-        <br>
-        <small class="subtitle-section"><?php echo __('These are new collections list. Hope you like them. Maybe not all of them are new. But in term of time, we make sure that these are fresh from our processing oven');?></small>
-    </h4>
-
-    <slims-group-subject url="index.php?p=api/subject/latest"></slims-group-subject>
-    <slims-collection url="index.php?p=api/biblio/latest"></slims-collection>
-
-</section>
-<?php endif; ?>
-
-<?php if ($sysconf['template']['classic_top_reader']) : ?>
-<section class="mt-5 bg-white">
-    <div class="container py-5">
-        <h4 class="mb-4">
-            <?php echo __('Top reader of the year');?>
-            <br>
-            <small class="subtitle-section"><?php echo __('Our best users, readers, so far. Continue to read if you want your name being mentioned here');?></small>
-        </h4>
+  <?php if ($sysconf['template']['classic_top_reader']) : ?>
+    <section class="container ph-seksi">
+        <h2 class="ph-seksi-judul">Para Pembaca Teladan Tahun Ini</h2>
+        <p class="ph-sub ph-seksi-sub">Mereka yang paling setia menjelajahi arsip.</p>
         <slims-group-member url="index.php?p=api/member/top"></slims-group-member>
-    </div>
-</section>
-<?php endif; ?>
-
+    </section>
+  <?php endif; ?>
 </div>

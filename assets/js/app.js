@@ -83,7 +83,7 @@ const show_advanced = new Vue({
         },
         searchSubmit: function () {
             if (this.keywords !== '') this.saveKeyword()
-            window.location.href = `index.php?${this.searchBy}=${this.keywords}&search=search`;
+            window.location.href = `index.php?${this.searchBy}=${encodeURIComponent(this.keywords)}&search=search`;
         },
         saveKeyword: function () {
             let rawKeywords = localStorage.getItem('keywords')
@@ -128,7 +128,7 @@ Vue.component('slims-subject', {
             },
             attrs: {
                 href: `index.php?subject="${encodeURIComponent(this.topic).replace(/%20/g, "+")}"&search=search`,
-                class: 'btn btn-outline-secondary btn-rounded btn-sm mr-2 mb-2'
+                class: 'ph-chip'
             }
         })
     }
@@ -152,36 +152,36 @@ Vue.component('slims-book', {
     render: function (createElement) {
         return createElement('div', {
             attrs: {
-                class: 'w-48 pr-4 pb-4'
+                class: 'ph-buku-wrap'
             }
         }, [
             createElement('a', {
                 attrs: {
                     href: `index.php?p=show_detail&id=${this.biblioId}`,
-                    class: 'card border-0 hover:shadow cursor-pointer text-decoration-none h-full'
+                    class: 'ph-buku', title: this.title.replace(/<[^>]*>/g, '')
                 },
             }, [
                 createElement('div', {
                     attrs: {
-                        class: 'card-body'
+                        class: 'ph-buku-isi'
                     }
                 }, [
                     createElement('div', {
                         attrs: {
-                            class: 'card-image fit-height'
+                            class: 'ph-buku-sampul'
                         }
                     }, [
                         createElement('img', {
                             attrs: {
                                 src: this.image,
-                                class: 'img-fluid',
+                                alt: '',
                                 loading: 'lazy'
                             }
                         })
                     ]),
                     createElement('div', {
                         attrs: {
-                            class: 'card-text mt-2 text-grey-darker'
+                            class: 'ph-buku-judul'
                         },
                         domProps: {
                             innerHTML: this.title
@@ -219,27 +219,27 @@ Vue.component('slims-member', {
     render: function (createElement) {
         return createElement('div', {
             attrs: {
-                class: 'w-full md:w-1/3 px-3 mb-2'
+                class: 'ph-pembaca-wrap'
             }
         }, [
             createElement('div', {
                 attrs: {
-                    class: 'card hover:shadow-md'
+                    class: 'ph-pembaca ph-panel'
                 }
             }, [
                 createElement('div', {
                     attrs: {
-                        class: 'card-body'
+                        class: 'ph-pembaca-isi'
                     }
                 }, [
                     createElement('div', {
                         attrs: {
-                            class: 'card-image-rounded mx-auto'
+                            class: 'ph-pembaca-foto'
                         }
                     }, [
                         createElement('img', {
                             attrs: {
-                                class: 'img-fluid h-auto',
+                                alt: '',
                                 src: this.image,
                                 loading: 'lazy'
                             }
@@ -247,14 +247,14 @@ Vue.component('slims-member', {
                     ]),
                     createElement('h5', {
                         attrs: {
-                            class: 'card-title text-center mt-3'
+                            class: 'ph-pembaca-nama'
                         }
                     }, [
                         createElement('span', this.memberName),
                         createElement('br'),
                         createElement('small', {
                             attrs: {
-                                class: 'text-grey-darker'
+                                class: 'ph-sub'
                             },
                             domProps: {
                                 innerHTML: this.memberType
@@ -263,31 +263,31 @@ Vue.component('slims-member', {
                     ]),
                     createElement('p', {
                         attrs: {
-                            class: 'card-text text-center'
+                            class: 'ph-pembaca-statistik'
                         }
                     }, [
                         createElement('b', this.totalLoan),
                         createElement('span', {
                             attrs: {
-                                class: 'text-grey-darker ml-1'
+                                class: 'ph-sub ml-1'
                             },
                             domProps: {
-                                innerHTML: 'Loans'
+                                innerHTML: 'Pinjaman'
                             }
                         }),
                         createElement('span', {
                             attrs: {
-                                class: 'inline-block h-4 mx-3 relative bg-grey align-middle',
+                                class: 'ph-pemisah',
                                 style: 'width: 1px'
                             }
                         }),
                         createElement('b', this.totalBiblio),
                         createElement('span', {
                             attrs: {
-                                class: 'text-grey-darker ml-1'
+                                class: 'ph-sub ml-1'
                             },
                             domProps: {
-                                innerHTML: 'Title'
+                                innerHTML: 'Judul'
                             }
                         }),
                     ])
@@ -339,14 +339,14 @@ Vue.component('slims-collection', {
                         role: 'status'
                     },
                     domProps: {
-                        innerHTML: 'Loading...'
+                        innerHTML: 'Memuat…'
                     }
                 })
             ])
         } else {
             return createElement('div', {
                 attrs: {
-                    class: 'flex flex-wrap mt-4 collection'
+                    class: 'ph-rak'
                 }
             }, this.biblios.map(function (item) {
                 return createElement('slims-book', {
@@ -403,14 +403,14 @@ Vue.component('slims-group-subject', {
                         role: 'status'
                     },
                     domProps: {
-                        innerHTML: 'Loading...'
+                        innerHTML: 'Memuat…'
                     }
                 })
             ])
         } else {
             return createElement('div', {
                 attrs: {
-                    class: 'flex flex-wrap'
+                    class: 'ph-chips'
                 }
             }, this.subjects.map(function (topic) {
                 return createElement('slims-subject', {
@@ -465,14 +465,14 @@ Vue.component('slims-group-member', {
                         role: 'status'
                     },
                     domProps: {
-                        innerHTML: 'Loading...'
+                        innerHTML: 'Memuat…'
                     }
                 })
             ])
         } else {
             return createElement('div', {
                 attrs: {
-                    class: 'flex flex-wrap'
+                    class: 'ph-pembaca-grup'
                 }
             }, this.members.map(function (member) {
                 return createElement('slims-member', {

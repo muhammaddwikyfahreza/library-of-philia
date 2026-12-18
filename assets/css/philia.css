@@ -204,3 +204,103 @@ body.philia .nav-tabs .nav-link.active, body.philia .nav-tabs .nav-item.show .na
   color: var(--emas); background: transparent; border-color: var(--garis) var(--garis) var(--malam-1);
 }
 body.philia .modal-backdrop.show { opacity: .7; }
+
+/* --------------------------------------------------------------------------
+   Beranda: hero, pencarian, topik, rak koleksi, pembaca
+   -------------------------------------------------------------------------- */
+.ph-hero { position: relative; padding-bottom: 2.5rem; }
+.ph-hero-isi { text-align: center; padding-top: 4.5rem; }
+.ph-hero-nama { font-size: clamp(1.8rem, 6vw, 3.6rem); margin: 0; text-shadow: 0 0 24px rgba(230,199,122,.45); line-height: 1.2; }
+.ph-hero-tagline { font-size: clamp(1.15rem, 2.6vw, 1.6rem); margin: .75rem 0 2rem; color: var(--teks); }
+
+.ph-cari { position: relative; z-index: 5; }
+.ph-cari-kotak { max-width: 720px; margin: 0 auto; }
+.ph-cari-kotak form {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .4rem .4rem .4rem 1.1rem;
+  background: rgba(5,8,22,.75); border: 1px solid var(--garis); border-radius: 999px;
+  box-shadow: 0 0 30px rgba(230,199,122,.12);
+}
+.ph-cari-kotak form:focus-within { border-color: var(--emas); box-shadow: 0 0 36px rgba(230,199,122,.25); }
+.ph-cari-ikon { color: var(--emas); font-size: .9rem; }
+body.philia .ph-cari-input {
+  flex: 1; min-width: 0; border: 0 !important; background: transparent !important; color: var(--teks);
+  font-size: 1.2rem; padding: .35rem 0; outline: none; box-shadow: none;
+}
+.ph-cari-tombol {
+  border: 0; border-radius: 999px; padding: .5rem 1.4rem; cursor: pointer;
+  background: var(--emas); color: var(--malam-1); font-family: var(--font-judul); font-size: .85rem; letter-spacing: .1em;
+}
+.ph-cari-tombol:hover { background: #f3dfa8; }
+.ph-cari-lanjut { max-width: 720px; margin: 1rem auto 0; padding: 1rem 1.25rem; position: absolute; left: 0; right: 0; }
+.ph-label { font-family: var(--font-judul); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teks-redup); margin-bottom: .5rem; display: flex; justify-content: space-between; }
+.ph-tutup { background: none; border: 0; color: var(--emas); cursor: pointer; padding: 0; }
+.ph-cari-pilihan { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ph-cari-atau { padding: 0 .25rem; }
+.ph-cari-riwayat { display: flex; justify-content: space-between; padding: .25rem 0; color: var(--teks) !important; text-decoration: none !important; }
+.ph-cari-riwayat:hover { color: var(--emas) !important; }
+.slide-fade-enter-active { transition: all .25s ease; }
+.slide-fade-leave-active { transition: all .2s ease; }
+.slide-fade-enter, .slide-fade-leave-to { transform: translateY(-8px); opacity: 0; }
+
+.ph-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+body.philia .ph-chip {
+  display: inline-block; padding: .2rem .9rem; border: 1px solid var(--garis); border-radius: 999px;
+  color: var(--teks); font-size: .95rem; text-decoration: none; cursor: pointer; background: rgba(12,17,40,.5);
+}
+body.philia .ph-chip:hover, body.philia .ph-chip.ph-aktif { border-color: var(--emas); color: var(--emas); background: rgba(230,199,122,.1); }
+
+.ph-seksi { margin-top: 4rem; }
+.ph-seksi-judul { font-size: clamp(1.3rem, 3vw, 1.9rem); margin-bottom: .25rem; }
+.ph-seksi-sub { font-size: 1.15rem; margin-bottom: 1.25rem; }
+
+.ph-topik { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.ph-topik a {
+  display: flex; flex-direction: column; align-items: center; gap: .75rem; width: 150px; padding: 1.25rem .5rem;
+  border: 1px solid transparent; border-radius: 8px; color: var(--teks) !important; text-decoration: none !important;
+  font-family: var(--font-judul); font-size: .8rem; letter-spacing: .08em; text-align: center;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.ph-topik a:hover, .ph-topik a:focus-visible { border-color: var(--garis); background: rgba(230,199,122,.06); color: var(--emas) !important; }
+.ph-topik img { filter: drop-shadow(0 0 8px rgba(230,199,122,.35)); }
+
+.ph-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem; margin-top: .5rem; }
+.ph-buku-wrap { min-width: 0; }
+body.philia .ph-buku {
+  display: block; height: 100%; text-decoration: none !important; color: var(--teks) !important;
+  transition: transform .25s ease;
+}
+.ph-buku-isi { display: flex; flex-direction: column; gap: .6rem; }
+.ph-buku-sampul {
+  aspect-ratio: 2 / 3; overflow: hidden; border-radius: 3px;
+  border: 1px solid var(--emas); box-shadow: 0 0 14px rgba(230,199,122,.25), 0 10px 24px rgba(0,0,0,.45);
+  background: linear-gradient(135deg, #2a3a6e, #151d3d);
+}
+.ph-buku-sampul img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-buku-judul {
+  font-size: 1rem; line-height: 1.3; color: var(--teks);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+body.philia .ph-buku:hover .ph-buku-judul { color: var(--emas); }
+body.philia .ph-buku:hover .ph-buku-sampul { box-shadow: 0 0 22px rgba(230,199,122,.45), 0 10px 24px rgba(0,0,0,.45); }
+
+.ph-pembaca-grup { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+.ph-pembaca { text-align: center; padding: 1.5rem 1rem; height: 100%; }
+.ph-pembaca-foto img { width: 88px; height: 88px; object-fit: cover; border-radius: 50%; border: 2px solid var(--emas); box-shadow: 0 0 16px rgba(230,199,122,.35); }
+.ph-pembaca-nama { margin: .9rem 0 .4rem; font-size: 1rem; letter-spacing: .06em; }
+.ph-pembaca-nama small { font-size: .95rem; letter-spacing: 0; }
+.ph-pembaca-statistik { margin: 0; }
+.ph-pemisah { display: inline-block; width: 1px; height: 1rem; margin: 0 .75rem; background: var(--garis); vertical-align: middle; }
+body.philia .spinner-border { color: var(--emas) !important; }
+
+/* modal topik */
+.ph-modal-judul { font-size: 1.1rem; margin: 0; }
+.ph-ddc { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.ph-ddc a { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border: 1px solid var(--garis); border-radius: 6px; color: var(--teks) !important; text-decoration: none !important; }
+.ph-ddc a:hover { border-color: var(--emas); color: var(--emas) !important; background: rgba(230,199,122,.06); }
+.ph-ddc-nomor { font-family: var(--font-judul); color: var(--emas); font-size: .85rem; min-width: 2.5rem; }
+@media (max-width: 575.98px) {
+  .ph-rak { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .ph-topik a { width: 130px; }
+  .ph-hero-isi { padding-top: 2.5rem; }
+}
