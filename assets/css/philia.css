@@ -20,3 +20,187 @@
   --font-judul: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --font-isi: 'Cormorant Garamond', Garamond, Georgia, serif;
 }
+
+/* --------------------------------------------------------------------------
+   Dasar: langit malam, tipografi, tautan, fokus
+   -------------------------------------------------------------------------- */
+/* gradien di html, bukan body: lapisan bintang (z-index -1) harus tergambar di atasnya */
+html { background: radial-gradient(ellipse at 50% 0%, var(--malam-2) 0%, var(--malam-1) 65%) fixed var(--malam-1); }
+body.philia {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  background: transparent;
+  color: var(--teks);
+  font-family: var(--font-isi);
+  font-size: 18px;
+  line-height: 1.6;
+}
+/* lapisan bintang: dua ukuran grid dengan offset prima supaya tidak tampak seragam */
+body.philia::before,
+body.philia::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body.philia::before {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 60%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 80%, var(--emas) 50%, transparent 51%);
+  background-size: 137px 137px, 211px 211px, 293px 293px;
+  opacity: .55;
+}
+body.philia::after {
+  background-image:
+    radial-gradient(1px 1px at 55% 15%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 85% 45%, var(--emas) 45%, transparent 55%);
+  background-size: 179px 179px, 347px 347px;
+  opacity: .35;
+}
+body.philia h1, body.philia h2, body.philia h3,
+body.philia h4, body.philia h5, body.philia h6 {
+  font-family: var(--font-judul);
+  color: var(--emas);
+  letter-spacing: .06em;
+  font-weight: 400;
+}
+body.philia a { color: var(--emas); }
+body.philia a:hover { color: #f3dfa8; }
+body.philia hr { border-top-color: var(--garis); }
+body.philia :focus-visible { outline: 2px solid var(--emas); outline-offset: 2px; }
+body.philia ::selection { background: var(--emas); color: var(--malam-1); }
+body.philia .text-muted, body.philia .text-secondary,
+body.philia .text-grey, body.philia .text-grey-dark, body.philia .text-grey-darker { color: var(--teks-redup) !important; }
+body.philia .text-dark, body.philia .text-grey-darkest, body.philia .text-black { color: var(--teks) !important; }
+
+/* --------------------------------------------------------------------------
+   Kelas utilitas Philia
+   -------------------------------------------------------------------------- */
+.ph-judul { font-family: var(--font-judul); color: var(--emas); letter-spacing: .14em; font-weight: 700; }
+.ph-sub { font-family: var(--font-isi); font-style: italic; color: var(--teks-redup); }
+.ph-panel {
+  background: var(--panel);
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  box-shadow: 0 0 24px rgba(230,199,122,.06), inset 0 0 0 1px rgba(255,255,255,.02);
+  backdrop-filter: blur(4px);
+}
+.ph-garis { position: relative; height: 1px; margin: 2rem auto; max-width: 520px;
+  background: linear-gradient(90deg, transparent, var(--emas), transparent); }
+.ph-garis::after { content: '\2726'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 0 .75rem; color: var(--emas); background: var(--malam-1); font-size: .9rem; line-height: 1; }
+
+/* --------------------------------------------------------------------------
+   Navbar
+   -------------------------------------------------------------------------- */
+.c-header { position: relative; background: transparent; }
+.c-header .mask { display: none; }
+.ph-nav { padding: 1rem 1.5rem; border-bottom: 1px solid var(--garis); background: linear-gradient(180deg, rgba(12,17,40,.85), rgba(12,17,40,.4)); }
+.ph-brand { display: inline-flex; align-items: center; gap: .75rem; white-space: normal; }
+.ph-brand-logo { height: 40px; width: auto; }
+.ph-brand-teks { display: inline-flex; flex-direction: column; line-height: 1.15; }
+.ph-brand-nama { font-size: 1.15rem; text-shadow: 0 0 12px rgba(230,199,122,.4); }
+.ph-brand-sub { font-size: .9rem; }
+body.philia .ph-nav .nav-link {
+  font-family: var(--font-judul); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--teks) !important; padding: .5rem .9rem !important; border-bottom: 1px solid transparent;
+}
+body.philia .ph-nav .nav-link:hover,
+body.philia .ph-nav .nav-item.active > .nav-link { color: var(--emas) !important; border-bottom-color: var(--emas); }
+.ph-toggler { border-color: var(--garis) !important; }
+.ph-badge { background: var(--emas); color: var(--malam-1); }
+.ph-avatar { width: 1.5rem; height: 1.5rem; border-radius: 50%; margin: 0 .5rem; border: 1px solid var(--emas); }
+@media (max-width: 575.98px) {
+  .ph-nav { padding: .75rem 1rem; }
+  .ph-brand { max-width: calc(100% - 64px); margin-right: 0; }
+  .ph-brand-nama { font-size: .9rem; letter-spacing: .1em; }
+}
+@media (max-width: 991.98px) {
+  .ph-nav .navbar-collapse { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--garis); }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.ph-footer { margin-top: 4rem; padding: 1rem 0 2rem; background: linear-gradient(180deg, transparent, rgba(5,8,22,.8)); }
+.ph-footer-isi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.ph-footer-nama { font-size: 1rem; text-decoration: none !important; }
+.ph-footer-menu { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.ph-footer-menu a { color: var(--teks) !important; font-family: var(--font-judul); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.ph-footer-menu a:hover { color: var(--emas) !important; }
+.ph-footer-bawah { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 1.5rem; font-size: .95rem; color: var(--teks-redup); }
+.ph-footer-bawah p { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   Timpaan Bootstrap 4 dan Tailwind (dipakai juga oleh HTML dari core SLiMS)
+   -------------------------------------------------------------------------- */
+body.philia .bg-white, body.philia .bg-light, body.philia .bg-grey-lightest,
+body.philia .bg-grey-lighter, body.philia .bg-grey-light, body.philia .bg-gray-100,
+body.philia .bg-grey-darkest, body.philia .bg-dark { background-color: var(--panel) !important; color: var(--teks); }
+body.philia .card, body.philia .list-group-item, body.philia .modal-content, body.philia .dropdown-menu, body.philia .popover {
+  background-color: var(--malam-1);
+  background-image: linear-gradient(180deg, rgba(29,42,82,.55), rgba(12,17,40,.55));
+  color: var(--teks);
+  border: 1px solid var(--garis);
+}
+body.philia .card-header, body.philia .card-footer, body.philia .modal-header, body.philia .modal-footer {
+  background: transparent; border-color: var(--garis);
+}
+body.philia .close { color: var(--emas); text-shadow: none; opacity: .9; }
+body.philia .dropdown-item { color: var(--teks); }
+body.philia .dropdown-item:hover, body.philia .dropdown-item:focus { background: rgba(230,199,122,.12); color: var(--emas); }
+body.philia .dropdown-divider { border-top-color: var(--garis); }
+body.philia .shadow { box-shadow: 0 0 24px rgba(0,0,0,.35) !important; }
+
+body.philia .btn { font-family: var(--font-judul); letter-spacing: .08em; font-size: .85rem; border-radius: 3px; }
+body.philia .btn-primary, body.philia .btn-info, body.philia .btn-success {
+  background: var(--emas); border-color: var(--emas); color: var(--malam-1);
+}
+body.philia .btn-primary:hover, body.philia .btn-info:hover, body.philia .btn-success:hover,
+body.philia .btn-primary:focus, body.philia .btn-info:focus, body.philia .btn-success:focus {
+  background: #f3dfa8; border-color: #f3dfa8; color: var(--malam-1);
+}
+body.philia .btn-secondary, body.philia .btn-light, body.philia .btn-default, body.philia .btn-dark,
+body.philia [class*="btn-outline-"] {
+  background: transparent; border: 1px solid var(--garis); color: var(--teks);
+}
+body.philia .btn-secondary:hover, body.philia .btn-light:hover, body.philia .btn-default:hover,
+body.philia .btn-dark:hover, body.philia [class*="btn-outline-"]:hover { border-color: var(--emas); color: var(--emas); background: rgba(230,199,122,.08); }
+body.philia .btn-danger, body.philia .btn-outline-danger { background: transparent; border: 1px solid #e58a7a; color: #f0a99c; }
+
+body.philia .form-control, body.philia .custom-select, body.philia input[type="text"],
+body.philia input[type="password"], body.philia input[type="search"], body.philia select, body.philia textarea {
+  background-color: rgba(5,8,22,.6); color: var(--teks); border: 1px solid var(--garis);
+}
+body.philia .form-control:focus, body.philia .custom-select:focus { background-color: rgba(5,8,22,.8); color: var(--teks); border-color: var(--emas); box-shadow: 0 0 0 .15rem rgba(230,199,122,.25); }
+body.philia .form-control::placeholder, body.philia input::placeholder { color: var(--teks-redup); opacity: 1; }
+body.philia .input-group-text { background: rgba(230,199,122,.12); color: var(--emas); border-color: var(--garis); }
+body.philia label { color: var(--teks); }
+
+body.philia .table, body.philia table { color: var(--teks); background: transparent; }
+body.philia .table th, body.philia .table td, body.philia table th, body.philia table td { border-color: var(--garis); background: transparent; }
+body.philia .table thead th, body.philia table th { color: var(--emas); font-family: var(--font-judul); font-weight: 400; font-size: .85rem; letter-spacing: .06em; }
+body.philia .table-striped tbody tr:nth-of-type(odd), body.philia tr.alterCell, body.philia tr.alterCell2 { background: rgba(230,199,122,.04); }
+
+body.philia .pagination .page-link { background: transparent; border-color: var(--garis); color: var(--teks); }
+body.philia .pagination .page-item.active .page-link { background: var(--emas); border-color: var(--emas); color: var(--malam-1); }
+
+body.philia .alert { background: rgba(12,17,40,.85); border: 1px solid var(--garis); color: var(--teks); }
+body.philia .alert-danger, body.philia .errorBox { border-color: #e58a7a; color: #f5c3b9; }
+body.philia .alert-success { border-color: #8fc9a3; color: #c4ecd1; }
+body.philia .alert-warning, body.philia .alert-info { border-color: var(--emas); }
+
+body.philia .badge { font-family: var(--font-isi); }
+body.philia .badge-danger, body.philia .badge-primary, body.philia .badge-info, body.philia .badge-success { background: var(--emas); color: var(--malam-1); }
+body.philia .badge-secondary, body.philia .badge-light, body.philia .badge-dark { background: rgba(230,199,122,.15); color: var(--teks); }
+
+body.philia .nav-tabs { border-bottom-color: var(--garis); }
+body.philia .nav-tabs .nav-link { color: var(--teks-redup); border: 1px solid transparent; font-family: var(--font-judul); font-size: .8rem; letter-spacing: .08em; }
+body.philia .nav-tabs .nav-link:hover { color: var(--emas); border-color: transparent; }
+body.philia .nav-tabs .nav-link.active, body.philia .nav-tabs .nav-item.show .nav-link {
+  color: var(--emas); background: transparent; border-color: var(--garis) var(--garis) var(--malam-1);
+}
+body.philia .modal-backdrop.show { opacity: .7; }
