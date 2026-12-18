@@ -1,58 +1,47 @@
 <?php
 /**
- * @Created by          : Waris Agung Widodo (ido.alit@gmail.com)
- * @Date                : 2019-01-30 20:58
- * @File name           : _member.php
+ * Philia: area anggota (login dan halaman anggota)
+ * $main_content dari core di-echo tanpa diubah; tampilannya diatur lewat CSS (.ph-anggota ...).
  */
-
 ?>
 
 <?php if ($is_login) : ?>
 
-    <div class="member-area">
-        <section id="section1 container-fluid">
+    <div class="member-area ph-anggota">
+        <section id="section1">
             <header class="c-header">
-                <div class="mask"></div>
-              <?php
-              // ----------------------------------------------------------------------
-              // include navbar part
-              // ----------------------------------------------------------------------
-              include '_navbar.php'; ?>
+              <?php include '_navbar.php'; ?>
             </header>
         </section>
 
-        <div>
-          <?php echo $main_content; ?>
+        <div class="container ph-seksi">
+            <h1 class="ph-konten-judul">Ruang Penjelajah</h1>
+            <div class="ph-garis ph-garis-kiri" aria-hidden="true"></div>
+            <div class="ph-anggota-isi">
+              <?php echo $main_content; ?>
+            </div>
         </div>
-
     </div>
 
 <?php else: ?>
 
-    <div class="result-search page-member-area">
-        <section id="section1 container-fluid">
+    <div class="result-search page-member-area ph-anggota">
+        <section id="section1">
             <header class="c-header">
-                <div class="mask"></div>
-              <?php
-              // ----------------------------------------------------------------------
-              // include navbar part
-              // ----------------------------------------------------------------------
-              include '_navbar.php'; ?>
+              <?php include '_navbar.php'; ?>
             </header>
-          <?php
-          // ------------------------------------------------------------------------
-          // include search form part
-          // ------------------------------------------------------------------------
-          include '_search-form.php'; ?>
+            <div class="ph-halaman-atas">
+              <?php include '_search-form.php'; ?>
+            </div>
         </section>
 
-        <div class="container py-4">
-          <div class="row">
-              <div class="col-md-8">
-                <?php echo $main_content; ?>
-              </div>
-              <div class="col-md-4"></div>
-          </div>
+        <div class="container ph-seksi">
+            <div class="ph-masuk ph-panel">
+                <p class="ph-label">Area Anggota</p>
+                <h1 class="ph-konten-judul">Masuk ke Arsip</h1>
+                <div class="ph-garis ph-garis-kiri" aria-hidden="true"></div>
+              <?php echo $main_content; ?>
+            </div>
         </div>
     </div>
 

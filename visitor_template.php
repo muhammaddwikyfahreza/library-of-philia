@@ -49,33 +49,34 @@ if (isset($_GET['select_lang'])) {
 
 ?>
 <div class="<?= $sysconf['template']['classic_library_disableslide'] ? 'vegas-slide c-header' : 'vegas-slide' ?>" style="position: fixed; z-index: -1"></div>
-<div class="flex h-screen w-full" id="visitor-counter" style="background: rgba(0,0,0,0.3)">
-    <div class="bg-white w-full md:w-1/3 px-8 pt-8 pb-3 flex flex-col justify-between">
+<div class="flex h-screen w-full ph-tamu" id="visitor-counter">
+    <div class="ph-panel ph-tamu-panel w-full md:w-1/3 px-8 pt-8 pb-3 flex flex-col justify-between">
         <div>
-            <h3 class="font-light mb-2"><?= __('Welcome to ').$sysconf['library_name']; ?></h3>
+            <p class="ph-label">Buku Tamu</p>
+            <h1 class="ph-tamu-judul">Selamat datang di <?= htmlspecialchars($sysconf['library_name']); ?></h1>
             <p class="lead">
-                <?= __('Please fill your member ID or name.')?>
+                Tuliskan nomor anggota atau namamu.
             </p>
 
-            <div v-if="textInfo !== ''" class="rounded p-2 mt-4 bg-blue-lighter text-blue-darker md:hidden">{{textInfo}}</div>
+            <div v-if="textInfo !== ''" class="alert alert-info mt-4 md:hidden">{{textInfo}}</div>
 
             <form class="mt-4" @submit.prevent="onSubmit">
                 <div class="form-group">
-                    <label for="exampleInputEmail1"><?= __('Member ID')?></label>
+                    <label for="exampleInputEmail1">ID Anggota atau Nama</label>
                     <input v-model="memberId" ref="memberId" autofocus type="text" class="form-control" id="exampleInputEmail1"
-                           aria-describedby="emailHelp" placeholder="<?= __('Enter your member ID')?>">
+                           aria-describedby="emailHelp" placeholder="Masukkan ID anggota atau nama">
                 </div>
                 <div class="form-group">
-                    <label for="exampleInputPassword1"><?= __('Institution')?></label>
+                    <label for="exampleInputPassword1">Institusi</label>
                     <input v-model="institution" type="text" class="form-control" id="exampleInputPassword1"
-                           placeholder="<?= __('Enter your institution')?>">
-                    <small id="emailHelp" class="form-text text-muted"><?= __('Enough fill your member ID if you are member of ').$sysconf['library_name']; ?></small>
+                           placeholder="Masukkan institusi">
+                    <small id="emailHelp" class="form-text text-muted">Anggota cukup mengisi ID anggota.</small>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block"><?= __('Check In')?></button>
+                <button type="submit" class="btn btn-primary btn-block">Catat Kunjungan</button>
             </form>
         </div>
         <div class="text-right">
-            <small class="text-grey-dark"><?= __('Powered by ')?> <code>SLiMS</code></small>
+            <small class="ph-sub">Didukung oleh SLiMS</small>
         </div>
     </div>
     <div class="flex-1 hidden md:block">
