@@ -1,41 +1,31 @@
 <?php
 /**
- * @Created by          : Waris Agung Widodo (ido.alit@gmail.com)
- * @Date                : 2019-01-29 10:43
- * @File name           : _other.php
+ * Philia: pembungkus halaman konten (Informasi, Berita, Bantuan, Pustakawan, detail, dll.)
+ * $main_content dari core di-echo tanpa diubah.
  */
-
 ?>
 
-<div class="result-search pb-5">
-    <section id="section1 container-fluid">
+<div class="result-search ph-halaman">
+    <section id="section1">
         <header class="c-header">
-            <div class="mask"></div>
-          <?php
-          // ----------------------------------------------------------------------
-          // include navbar part
-          // ----------------------------------------------------------------------
-          include '_navbar.php'; ?>
+          <?php include '_navbar.php'; ?>
         </header>
-      <?php
-      // ------------------------------------------------------------------------
-      // include search form part
-      // ------------------------------------------------------------------------
-      include '_search-form.php'; ?>
+        <div class="ph-halaman-atas">
+          <?php include '_search-form.php'; ?>
+        </div>
     </section>
 
-    <section class="container mt-8">
-      <?php
-      if ($_GET['p'] !== 'show_detail') {
-        echo '<h2 class="mb-4">' . $page_title . '</h2><hr>';
-        if ($_GET['p'] === 'librarian') {
-          echo '<div class="flex flex-row flex-wrap">' . $main_content . '</div>';
-        } else {
-          echo $main_content;
-        }
-      } else {
-        echo $main_content;
-      }
-      ?>
+    <?php if ($_GET['p'] !== 'show_detail') : ?>
+    <section class="container ph-seksi ph-konten">
+        <h1 class="ph-konten-judul"><?= $page_title ?></h1>
+        <div class="ph-garis ph-garis-kiri" aria-hidden="true"></div>
+        <?php if ($_GET['p'] === 'librarian') : ?>
+            <div class="ph-pustakawan"><?= $main_content ?></div>
+        <?php else : ?>
+            <div class="ph-konten-isi"><?= $main_content ?></div>
+        <?php endif; ?>
     </section>
+    <?php else : ?>
+        <?= $main_content ?>
+    <?php endif; ?>
 </div>

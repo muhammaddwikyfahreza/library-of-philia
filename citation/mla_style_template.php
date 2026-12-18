@@ -51,7 +51,7 @@ $authors_string = implode(', ', $author_list) . (count($authors) > 2 ? ' et al.'
 
 ?>
 <p class="citation text-justify">
-  <h3><?php echo __('MLA Style'); ?></h3>
+  <h3>Gaya MLA</h3>
   <?php if ($authors_string) : ?>
     <span class="authors"><?php print $authors_string ?></span>
     <span class="title">"<?php print $title ?>".</span>

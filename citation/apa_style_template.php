@@ -50,8 +50,15 @@ foreach ($authors as $order => $data) {
 $authors_string = implode(', ', $author_list) . (count($authors) > 2 ? ' et al' : '');
 
 ?>
+<?php // Philia: halaman sitasi berdiri sendiri (tanpa header tema), jadi gaya dasarnya disisipkan di sini ?>
+<link rel="stylesheet" href="<?= SWB . 'template/' . basename(dirname(__DIR__)) . '/assets/css/philia.css' ?>">
+<style>
+  html, body { background: #0c1128 !important; color: #e8e2cf; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; }
+  h3 { color: #e6c77a; font-family: 'Cinzel', Georgia, serif; font-size: .95rem; letter-spacing: .12em; margin: 1rem 0 .4rem; }
+  .citation { border-bottom: 1px solid rgba(230,199,122,.35); padding-bottom: .75rem; }
+</style>
 <p class="citation text-justify">
-  <h3><?php echo __('APA Style'); ?></h3>
+  <h3>Gaya APA</h3>
   <?php if ($authors_string) : ?>
     <span class="authors"><?php print $authors_string ?></span> <span class="year">(<?php print $publish_year ?>).</span>
     <span class="title"><em><?php print $title ?></em> <?php if ($edition) : ?>(<span class="edition"><?php print $edition ?>)</span><?php endif; ?>.</span>
