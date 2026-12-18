@@ -1,5 +1,5 @@
 // Smoke test OPAC Philia: node tests/smoke.mjs [baseUrl]
-const BASE = (process.argv[2] || 'http://localhost:8080').replace(/\/$/, '');
+const BASE = (process.argv[2] || 'http://127.0.0.1:8081').replace(/\/$/, '');
 const PHP_ERRORS = ['Fatal error', 'Warning:', 'Notice:', 'Deprecated:', 'Uncaught'];
 const PHILIA_CSS = 'template/philia/assets/css/philia.css';
 const BRAND = 'LIBRARY OF PHILIA';
@@ -24,6 +24,11 @@ export const PAGES = [
   // Task 6: detail
   { url: '/index.php?p=show_detail&id=2', mustContain: ['Linux In a Nutshell', 'bookMarkBook', 'ph-detail'] },
   { url: '/index.php?p=show_detail&id=99999', status: 404, mustContain: [BRAND] },
+  // Task 7: anggota, buku tamu, konten
+  { url: '/index.php?p=member', mustContain: ['Masuk ke Arsip', 'name="memberID"', 'name="memberPassWord"', 'logMeIn'] },
+  { url: '/index.php?p=visitor', mustContain: ['Catat Kunjungan', 'visitor-counter', 'philia.css'] },
+  { url: '/index.php?p=libinfo', mustContain: ['ph-konten-judul'] },
+  { url: '/index.php?p=librarian', mustContain: ['ph-pustakawan'] },
   { url: '/index.php?search=search&keywords=linux', mustContain: [BRAND] },
   { url: '/index.php?p=show_detail&id=2', mustContain: [BRAND] },
   { url: '/index.php?p=member', mustContain: [BRAND] },
@@ -32,7 +37,7 @@ export const PAGES = [
   { url: '/index.php?p=help', mustContain: [BRAND] },
   { url: '/index.php?p=librarian', mustContain: [BRAND] },
   { url: '/index.php?p=services', status: 404, mustContain: [BRAND] },
-  { url: '/index.php?p=visitor', mustContain: [BRAND] },
+  // ?p=visitor: SLiMS hanya mengizinkan IP di allowed_counter_ip (127.0.0.1); jalankan smoke dengan http://127.0.0.1:PORT
   { url: '/index.php?callnumber=8&search=search', mustContain: [BRAND] },
 ];
 
