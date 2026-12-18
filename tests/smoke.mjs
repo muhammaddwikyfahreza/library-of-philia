@@ -10,6 +10,11 @@ export const PAGES = [
   { url: '/index.php',
     mustContain: ['Beranda', 'Informasi', 'Berita', 'Bantuan', 'Pustakawan', 'Area Anggota', 'Didukung oleh SLiMS'],
     mustNotContain: ['select_lang=', 'Keep SLiMS Alive', 'Senayan Developer Community'] },
+  // Task 4: beranda
+  { url: '/index.php',
+    mustContain: ['Di bawah langit para Titan, setiap kisah menunggu untuk dibaca.', 'Pilih rasi yang ingin kau telusuri',
+      'Gulungan yang Paling Dicari', 'Baru Tiba dari Cakrawala', 'Para Pembaca Teladan Tahun Ini', 'Tanyakan pada bintang-bintang…'],
+    mustNotContain: ['8-books.png', 'embed-responsive'] },
   { url: '/index.php?search=search&keywords=linux', mustContain: [BRAND] },
   { url: '/index.php?p=show_detail&id=2', mustContain: [BRAND] },
   { url: '/index.php?p=member', mustContain: [BRAND] },
