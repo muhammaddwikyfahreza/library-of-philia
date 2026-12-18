@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Philia: tema OPAC "Langit Para Titan" untuk Library of Philia
+   Desain orisinal bernuansa Yunani kuno dan langit malam. Tanpa aset HoYoverse.
+   ========================================================================== */
+
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/cinzel-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/cinzel-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url('../fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2'); }
+
+:root {
+  --malam-1: #0c1128;
+  --malam-2: #1d2a52;
+  --emas: #e6c77a;
+  --teks: #e8e2cf;
+  --teks-redup: #b9b3a0;
+  --panel: rgba(12,17,40,.72);
+  --garis: rgba(230,199,122,.35);
+  --font-judul: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-isi: 'Cormorant Garamond', Garamond, Georgia, serif;
+}
