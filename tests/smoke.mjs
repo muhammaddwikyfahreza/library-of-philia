@@ -15,6 +15,12 @@ export const PAGES = [
     mustContain: ['Di bawah langit para Titan, setiap kisah menunggu untuk dibaca.', 'Pilih rasi yang ingin kau telusuri',
       'Gulungan yang Paling Dicari', 'Baru Tiba dari Cakrawala', 'Para Pembaca Teladan Tahun Ini', 'Tanyakan pada bintang-bintang…'],
     mustNotContain: ['8-books.png', 'embed-responsive'] },
+  // Task 5: hasil pencarian (keadaan kosong, XSS, kata kunci panjang)
+  { url: '/index.php?search=search&keywords=zzzqqqxx', mustContain: ['Bintang-bintang belum menemukan jawabannya'] },
+  { url: '/index.php?search=search&keywords=%3Cscript%3Ealert(1)%3C%2Fscript%3E',
+    mustContain: ['Bintang-bintang belum menemukan jawabannya'], mustNotContain: ['<script>alert(1)</script>'] },
+  { url: '/index.php?search=search&keywords=%22' + 'a'.repeat(200), mustContain: ['Bintang-bintang belum menemukan jawabannya'] },
+  { url: '/index.php?search=search&keywords=linux', mustContain: ['ph-hasil', 'Linux In a Nutshell'] },
   { url: '/index.php?search=search&keywords=linux', mustContain: [BRAND] },
   { url: '/index.php?p=show_detail&id=2', mustContain: [BRAND] },
   { url: '/index.php?p=member', mustContain: [BRAND] },
