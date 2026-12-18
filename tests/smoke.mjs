@@ -1,0 +1,48 @@
+// Smoke test OPAC Philia: node tests/smoke.mjs [baseUrl]
+const BASE = (process.argv[2] || 'http://localhost:8080').replace(/\/$/, '');
+const PHP_ERRORS = ['Fatal error', 'Warning:', 'Notice:', 'Deprecated:', 'Uncaught'];
+const PHILIA_CSS = 'template/philia/assets/css/philia.css';
+const BRAND = 'LIBRARY OF PHILIA';
+
+export const PAGES = [
+  { url: '/index.php', mustContain: [BRAND], mustNotContain: ['flag-icon', 'google.com/maps'] },
+  { url: '/index.php?search=search&keywords=linux', mustContain: [BRAND] },
+  { url: '/index.php?p=show_detail&id=2', mustContain: [BRAND] },
+  { url: '/index.php?p=member', mustContain: [BRAND] },
+  { url: '/index.php?p=libinfo', mustContain: [BRAND] },
+  { url: '/index.php?p=news', mustContain: [BRAND] },
+  { url: '/index.php?p=help', mustContain: [BRAND] },
+  { url: '/index.php?p=librarian', mustContain: [BRAND] },
+  { url: '/index.php?p=services', status: 404, mustContain: [BRAND] },
+  { url: '/index.php?p=visitor', mustContain: [BRAND] },
+  { url: '/index.php?callnumber=8&search=search', mustContain: [BRAND] },
+];
+
+export function check(page, status, body) {
+  const fails = [];
+  if (status !== (page.status || 200)) fails.push(`status ${status}`);
+  for (const e of PHP_ERRORS) if (body.includes(e)) fails.push(`PHP error "${e}"`);
+  if (!body.includes(PHILIA_CSS)) fails.push('philia.css not loaded');
+  for (const s of page.mustContain || []) if (!body.includes(s)) fails.push(`missing "${s}"`);
+  for (const s of page.mustNotContain || []) if (body.includes(s)) fails.push(`unexpected "${s}"`);
+  return fails;
+}
+
+async function main() {
+  let failed = 0;
+  for (const page of PAGES) {
+    let fails;
+    try {
+      const res = await fetch(BASE + page.url, { redirect: 'follow' });
+      fails = check(page, res.status, await res.text());
+    } catch (e) {
+      fails = [`fetch error: ${e.message}`];
+    }
+    if (fails.length) { failed++; console.log(`FAIL ${page.url}: ${fails.join('; ')}`); }
+    else console.log(`PASS ${page.url}`);
+  }
+  console.log(`${PAGES.length - failed}/${PAGES.length} passed`);
+  process.exit(failed ? 1 : 0);
+}
+
+if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) main();
