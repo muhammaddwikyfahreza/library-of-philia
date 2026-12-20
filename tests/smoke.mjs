@@ -1,4 +1,5 @@
 // Smoke test OPAC Philia: node tests/smoke.mjs [baseUrl]
+import { statSync } from 'node:fs';
 const BASE = (process.argv[2] || 'http://127.0.0.1:8081').replace(/\/$/, '');
 const PHP_ERRORS = ['Fatal error', 'Warning:', 'Notice:', 'Deprecated:', 'Uncaught'];
 const PHILIA_CSS = 'template/philia/assets/css/philia.css';
@@ -40,6 +41,10 @@ export const PAGES = [
   // ?p=visitor: SLiMS hanya mengizinkan IP di allowed_counter_ip (127.0.0.1); jalankan smoke dengan http://127.0.0.1:PORT
   { url: '/index.php?callnumber=8&search=search', mustContain: [BRAND] },
 ];
+
+// Versi aset harus ikut berubah saat berkas berubah, supaya pengunjung lama tidak memakai cache basi.
+const version = (f) => `${f}?v=${Math.floor(statSync(new URL('../slims/template/philia/assets/' + f, import.meta.url)).mtimeMs / 1000)}`;
+PAGES.push({ url: '/index.php?p=show_detail&id=6', mustContain: ['css/philia.css', 'js/app.js', 'js/app_jquery.js'].map(version) });
 
 export function check(page, status, body) {
   const fails = [];
