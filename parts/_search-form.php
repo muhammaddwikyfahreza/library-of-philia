@@ -39,7 +39,7 @@ if ($opac->invalid_token) {
                     <a class="ph-chip" data-toggle="modal" data-target="#adv-modal" href="javascript:void(0)">Pencarian Lanjutan</a>
                 </div>
                 <p v-if="lastKeywords.length > 0" class="ph-label mt-3">Pencarian terakhir</p>
-                <a :href="`index.php?${tmpObj[k].searchBy}=${tmpObj[k].text}&search=search`"
+                <a :href="`index.php?${tmpObj[k].searchBy}=${encodeURIComponent(tmpObj[k].text)}&search=search`"
                    class="ph-cari-riwayat" v-for="k in lastKeywords" :key="k"><span><i
                                 class="far fa-clock mr-2" aria-hidden="true"></i><em>{{tmpObj[k].text}}</em></span><i
                             class="fas fa-angle-right" aria-hidden="true"></i></a>

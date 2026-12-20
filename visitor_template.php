@@ -48,7 +48,6 @@ if (isset($_GET['select_lang'])) {
 }
 
 ?>
-<div class="<?= $sysconf['template']['classic_library_disableslide'] ? 'vegas-slide c-header' : 'vegas-slide' ?>" style="position: fixed; z-index: -1"></div>
 <div class="flex h-screen w-full ph-tamu" id="visitor-counter">
     <div class="ph-panel ph-tamu-panel w-full md:w-1/3 px-8 pt-8 pb-3 flex flex-col justify-between">
         <div>

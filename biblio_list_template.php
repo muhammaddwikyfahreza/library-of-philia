@@ -161,7 +161,7 @@ HTML;
         $output .= '<img loading="lazy" alt="" src="'.$thumb_url.'" class="img-fluid img-thumbnail '.($availability > 0 ?: 'not-available').'" title="' . ($availability > 0 ?:  __('Items is not available')) . '"/>';
         $output .= '</div>';
         $output .= '<div class="card-body p-2">';
-        $output .= '<a href="'.$detail_url.'" class="text-sm text-decoration-none grid-item--title m-0">'.$title.'</a>';
+        $output .= '<a href="'.$detail_url.'" title="'.htmlspecialchars(strip_tags($title), ENT_QUOTES, 'UTF-8', false).'" class="text-sm text-decoration-none grid-item--title m-0">'.$title.'</a>';
         $output .= '</div>';
         $output .= '<ul class="list-group list-group-flush">';
         $output .= $grid_item_content;

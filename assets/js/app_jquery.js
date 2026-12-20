@@ -78,6 +78,10 @@ $(document).ready(() => {
         let id = encodeURIComponent($(this).data('id'))
         let title = encodeURIComponent($(this).data('title').replace(/<\/?[^>]+(>|$)/g, "").replace(/\"|\'/i, ''))
         $('#mediaSocialModalBody').html(`<iframe src="?p=sharelink&id=${id}&title=${title}" class="w-100" style="height: 5.5rem"></iframe>`)
+        // Isi iframe adalah halaman core tanpa CSS tema, jadi warnanya disisipkan di sini
+        $('#mediaSocialModalBody iframe').on('load', function () {
+            $(this).contents().find('head').append('<style>body{background:#0c1128!important;color:#e8e2cf!important}svg{color:#e6c77a}</style>')
+        })
     })
 
     let oembed = $('oembed')
