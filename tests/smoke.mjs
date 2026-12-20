@@ -1,7 +1,7 @@
 // Smoke test OPAC Philia: node tests/smoke.mjs [baseUrl]
 import { statSync } from 'node:fs';
 const BASE = (process.argv[2] || 'http://127.0.0.1:8081').replace(/\/$/, '');
-const PHP_ERRORS = ['Fatal error', 'Warning:', 'Notice:', 'Deprecated:', 'Uncaught'];
+const PHP_ERRORS = ['Fatal error', 'Warning:', 'Notice:', 'Deprecated:', 'Uncaught', 'Oops Error'];
 const PHILIA_CSS = 'template/philia/assets/css/philia.css';
 const BRAND = 'LIBRARY OF PHILIA';
 
@@ -21,7 +21,7 @@ export const PAGES = [
   { url: '/index.php?search=search&keywords=%3Cscript%3Ealert(1)%3C%2Fscript%3E',
     mustContain: ['Bintang-bintang belum menemukan jawabannya'], mustNotContain: ['<script>alert(1)</script>'] },
   { url: '/index.php?search=search&keywords=%22' + 'a'.repeat(200), mustContain: ['Bintang-bintang belum menemukan jawabannya'] },
-  { url: '/index.php?search=search&keywords=linux', mustContain: ['ph-hasil', 'Linux In a Nutshell'] },
+  { url: '/index.php?search=search&keywords=linux', mustContain: ['ph-hasil', 'Linux In a Nutshell', '${encodeURIComponent(tmpObj[k].text)}'] },
   // Task 6: detail
   { url: '/index.php?p=show_detail&id=2', mustContain: ['Linux In a Nutshell', 'bookMarkBook', 'ph-detail'] },
   { url: '/index.php?p=show_detail&id=99999', status: 404, mustContain: [BRAND] },
