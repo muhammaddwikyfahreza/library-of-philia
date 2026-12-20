@@ -560,3 +560,23 @@ body.philia .border-top, body.philia .border-right, body.philia .border-bottom, 
 #show-pchat i { display: none; }
 #show-pchat::before { content: '\00d7'; font-size: 1.6rem; line-height: 1; }
 #show-pchat2 { z-index: 98; }
+
+body.philia .g-recaptcha { margin: 1rem 0; }
+/* kotak reCAPTCHA berlebar tetap 304px, jadi dikecilkan supaya muat di ponsel */
+@media (max-width: 575.98px) {
+  body.philia .ph-masuk, body.philia #loginForm { padding: 1.5rem 1rem; }
+  body.philia .g-recaptcha { transform: scale(.85); transform-origin: 0 0; }
+}
+
+/* komentar: kata panjang tanpa spasi dan editor CKEditor (variabelnya diwarisi dari body) */
+body.philia .comments { overflow-wrap: anywhere; }
+body.philia {
+  --ck-color-toolbar-background: var(--malam-2); --ck-color-toolbar-border: var(--garis); --ck-color-text: var(--teks);
+  --ck-color-panel-background: var(--malam-2); --ck-color-panel-border: var(--garis);
+  --ck-color-dropdown-panel-background: var(--malam-2); --ck-color-dropdown-panel-border: var(--garis);
+  --ck-color-split-button-hover-background: rgba(230,199,122,.18); --ck-color-split-button-hover-border: var(--garis);
+  --ck-color-button-default-hover-background: rgba(230,199,122,.18); --ck-color-button-default-active-background: rgba(230,199,122,.28);
+  --ck-color-button-on-background: rgba(230,199,122,.28); --ck-color-button-on-hover-background: rgba(230,199,122,.36); --ck-color-button-on-color: var(--emas);
+}
+body.philia .comment-form .ck-editor__editable { padding: .5rem 1rem; background: rgba(5,8,22,.6); border: 1px solid var(--garis); overflow-wrap: anywhere; }
+body.philia .comment-form .ck-editor__editable.ck-focused { border-color: var(--emas); }
