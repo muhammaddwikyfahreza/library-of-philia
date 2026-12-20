@@ -77,7 +77,7 @@ $request_uri = urlencode(strip_tags(urldecode($_SERVER['REQUEST_URI'])));
     <link rel="stylesheet" href="<?= JWB; ?>colorbox/colorbox.css">
     <link rel="stylesheet" href="<?= JWB; ?>ion.rangeSlider/css/ion.rangeSlider.min.css">
     <!-- // Philia: tema Langit Para Titan (dimuat terakhir) -->
-    <link rel="stylesheet" href="<?php echo assets('css/philia.css?v=' . date('Ymd')); ?>">
+    <link rel="stylesheet" href="<?php echo assets_v('css/philia.css'); ?>">
 
     <?php
     $icon = SWB . 'webicon.ico';

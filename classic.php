@@ -35,6 +35,12 @@ function assets($path = '')
   return CURRENT_TEMPLATE_DIR . 'assets/' . $path;
 }
 
+// Versi mengikuti waktu ubah berkas; v() bawaan hanya berubah saat SLiMS naik versi
+function assets_v($path)
+{
+  return assets($path . '?v=' . filemtime(__DIR__ . '/assets/' . $path));
+}
+
 // ----------------------------------------------------------------------------
 // Get popular title by loan
 // ----------------------------------------------------------------------------

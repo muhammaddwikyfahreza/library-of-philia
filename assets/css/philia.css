@@ -525,3 +525,13 @@ body.philia .ph-item, body.philia .grid-item .card { transition: transform .25s 
   body.philia .ph-item:hover, body.philia .grid-item .card:hover { transform: none; }
 }
 body.philia .irs-line:focus, body.philia .irs-line:focus-visible { outline: 2px solid var(--emas); outline-offset: 3px; }
+
+/* status eksemplar di halaman detail (HTML core dari lib/detail.inc.php) */
+body.philia .availability-item { display: inline-block; padding: .1rem .7rem; border: 1px solid currentColor; border-radius: 4px; overflow-wrap: anywhere; }
+body.philia .item-available { color: #9fd8a8; }
+body.philia .item-onloan, body.philia .item-notforloan { color: #f0a99c; }
+body.philia .item-onreserve { color: var(--emas); }
+@media (max-width: 991.98px) {
+  body.philia .ph-detail-blok .flex-row.w-full { flex-wrap: wrap; margin-bottom: .75rem; }
+  body.philia .ph-detail-blok .flex-row.w-full > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+}
