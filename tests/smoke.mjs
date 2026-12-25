@@ -43,7 +43,7 @@ export const PAGES = [
 ];
 
 // Versi aset harus ikut berubah saat berkas berubah, supaya pengunjung lama tidak memakai cache basi.
-const version = (f) => `${f}?v=${Math.floor(statSync(new URL('../slims/template/philia/assets/' + f, import.meta.url)).mtimeMs / 1000)}`;
+const version = (f) => `${f}?v=${Math.floor(statSync(new URL('../template/philia/assets/' + f, import.meta.url)).mtimeMs / 1000)}`;
 PAGES.push({ url: '/index.php?p=show_detail&id=6', mustContain: ['css/philia.css', 'js/app.js', 'js/app_jquery.js'].map(version) });
 
 export function check(page, status, body) {

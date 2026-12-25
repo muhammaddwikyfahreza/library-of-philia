@@ -2,7 +2,7 @@
 // Tokens are read from philia.css when it exists, so the test tracks the real stylesheet.
 import { readFileSync, existsSync } from 'node:fs';
 
-const CSS = new URL('../slims/template/philia/assets/css/philia.css', import.meta.url);
+const CSS = new URL('../template/philia/assets/css/philia.css', import.meta.url);
 const SPEC = {
   '--malam-1': '#0c1128', '--malam-2': '#1d2a52', '--emas': '#e6c77a',
   '--teks': '#e8e2cf', '--teks-redup': '#b9b3a0', '--panel': 'rgba(12,17,40,.72)',

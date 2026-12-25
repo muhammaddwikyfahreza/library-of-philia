@@ -4,3 +4,7 @@ slims/
 dist/*.zip
 .netrc*
 .philia-deployed.json
+
+# berkas pribadi di folder kerja
+Log Sesi.txt
+*.mdm.part

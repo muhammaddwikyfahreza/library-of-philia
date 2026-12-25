@@ -10,7 +10,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const SRC = join(ROOT, 'slims/template/philia');
+const SRC = join(ROOT, 'template/philia');
 const REMOTE = 'ftp://ftpupload.net/htdocs/template/philia/';
 const PHP = process.env.PHP || join(process.env.LOCALAPPDATA,
   'Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe');
