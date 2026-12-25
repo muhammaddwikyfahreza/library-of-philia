@@ -55,13 +55,13 @@
 - Create: `slims/config/database.php` (dibuat installer, jangan di-commit)
 
 **Interfaces:**
-- Produces: SLiMS lokal di `http://localhost:8080/` dengan data contoh. Admin `admin` / `admin`. Anggota uji `uji01` / `uji12345`. Branch git `philia` di `slims/`.
+- Produces: SLiMS lokal di `http://localhost:8080/` dengan data contoh. Satu akun admin dan satu anggota uji (kredensial hanya di lokal, tidak dicatat di repo). Branch git `philia` di `slims/`.
 
 - [ ] **Step 1: Pasang PHP dan MariaDB.** Minta izin pengguna dulu, karena ini memasang software. Jalankan `winget install PHP.PHP.8.3` dan `winget install MariaDB.Server`. Aktifkan ekstensi di `php.ini`: `mysqli`, `pdo_mysql`, `gd`, `gettext`, `mbstring`, `intl`, `zip`, `fileinfo`.
 - [ ] **Step 2: Verifikasi.** Jalankan `php -v` (≥ 8.1) dan `php -m`. Ekspektasi: semua ekstensi di atas tercantum.
 - [ ] **Step 3: Buat database.** Jalankan `mysql -u root -e "CREATE DATABASE slims_philia CHARACTER SET utf8mb4"`.
 - [ ] **Step 4: Jalankan server dan installer.** Jalankan `php -S localhost:8080 -t slims` di latar belakang. Buka `http://localhost:8080/install/` lewat Playwright MCP. Pilih instalasi baru dengan data contoh (sample data), DB `slims_philia`.
-- [ ] **Step 5: Buat anggota uji.** Lewat admin (Membership → Add New Member), buat anggota `uji01` dengan sandi `uji12345` dan satu pinjaman aktif (Circulation).
+- [ ] **Step 5: Buat anggota uji.** Lewat admin (Membership → Add New Member), buat satu anggota uji dan satu pinjaman aktif (Circulation).
 - [ ] **Step 6: Buat branch.** Jalankan `git -C slims checkout -b philia`. Pastikan `slims/config/database.php` masuk `.git/info/exclude`.
 - [ ] **Step 7: Verifikasi.** `curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/index.php` menghasilkan `200`, dan halaman memuat `template/default/assets/css/style.css`.
 
@@ -244,7 +244,7 @@
 - [ ] **Step 4: Verifikasi.**
   - `node tests/smoke.mjs` PASS untuk semua halaman konten dan `?p=visitor`.
   - Di Playwright:
-    - login `uji01`/`uji12345` dengan sandi salah, lalu pastikan pesan error terlihat dan kontras.
+    - login anggota uji dengan sandi salah, lalu pastikan pesan error terlihat dan kontras.
     - login dengan sandi benar.
     - buka setiap tab anggota (pinjaman aktif, riwayat, reservasi, keranjang `sec=title_basket`, penanda `sec=bookmark`, ubah sandi).
     - pastikan tidak ada elemen berlatar putih dengan teks `--teks`: evaluasi `getComputedStyle` pada `td`, `.card`, `.tab-pane`, di mana luminansi latar harus < 0.2.
