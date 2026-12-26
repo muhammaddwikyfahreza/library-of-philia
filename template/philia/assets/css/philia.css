@@ -68,7 +68,7 @@ body.philia h4, body.philia h5, body.philia h6 {
   font-weight: 400;
 }
 body.philia a { color: var(--emas); }
-body.philia a:hover { color: #f3dfa8; }
+@media (hover: hover) { body.philia a:hover { color: #f3dfa8; } }
 body.philia hr { border-top-color: var(--garis); }
 body.philia :focus-visible { outline: 2px solid var(--emas); outline-offset: 2px; }
 body.philia ::selection { background: var(--emas); color: var(--malam-1); }
@@ -108,8 +108,8 @@ body.philia .ph-nav .nav-link {
   font-family: var(--font-judul); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--teks) !important; padding: .5rem .9rem !important; border-bottom: 1px solid transparent;
 }
-body.philia .ph-nav .nav-link:hover,
 body.philia .ph-nav .nav-item.active > .nav-link { color: var(--emas) !important; border-bottom-color: var(--emas); }
+@media (hover: hover) { body.philia .ph-nav .nav-link:hover { color: var(--emas) !important; border-bottom-color: var(--emas); } }
 .ph-toggler { border-color: var(--garis) !important; }
 .ph-badge { background: var(--emas); color: var(--malam-1); }
 .ph-avatar { width: 1.5rem; height: 1.5rem; border-radius: 50%; margin: 0 .5rem; border: 1px solid var(--emas); }
@@ -130,7 +130,7 @@ body.philia .ph-nav .nav-item.active > .nav-link { color: var(--emas) !important
 .ph-footer-nama { font-size: 1rem; text-decoration: none !important; }
 .ph-footer-menu { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .ph-footer-menu a { color: var(--teks) !important; font-family: var(--font-judul); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
-.ph-footer-menu a:hover { color: var(--emas) !important; }
+@media (hover: hover) { .ph-footer-menu a:hover { color: var(--emas) !important; } }
 .ph-footer-bawah { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 1.5rem; font-size: .95rem; color: var(--teks-redup); }
 .ph-footer-bawah p { margin: 0; }
 
@@ -151,7 +151,8 @@ body.philia .card-header, body.philia .card-footer, body.philia .modal-header, b
 }
 body.philia .close { color: var(--emas); text-shadow: none; opacity: .9; }
 body.philia .dropdown-item { color: var(--teks); }
-body.philia .dropdown-item:hover, body.philia .dropdown-item:focus { background: rgba(230,199,122,.12); color: var(--emas); }
+body.philia .dropdown-item:focus { background: rgba(230,199,122,.12); color: var(--emas); }
+@media (hover: hover) { body.philia .dropdown-item:hover { background: rgba(230,199,122,.12); color: var(--emas); } }
 body.philia .dropdown-divider { border-top-color: var(--garis); }
 body.philia .shadow { box-shadow: 0 0 24px rgba(0,0,0,.35) !important; }
 
@@ -159,16 +160,17 @@ body.philia .btn { font-family: var(--font-judul); letter-spacing: .08em; font-s
 body.philia .btn-primary, body.philia .btn-info, body.philia .btn-success {
   background: var(--emas); border-color: var(--emas); color: var(--malam-1);
 }
-body.philia .btn-primary:hover, body.philia .btn-info:hover, body.philia .btn-success:hover,
 body.philia .btn-primary:focus, body.philia .btn-info:focus, body.philia .btn-success:focus {
   background: #f3dfa8; border-color: #f3dfa8; color: var(--malam-1);
 }
+@media (hover: hover) { body.philia .btn-primary:hover, body.philia .btn-info:hover, body.philia .btn-success:hover {
+  background: #f3dfa8; border-color: #f3dfa8; color: var(--malam-1);
+} }
 body.philia .btn-secondary, body.philia .btn-light, body.philia .btn-default, body.philia .btn-dark,
 body.philia [class*="btn-outline-"] {
   background: transparent; border: 1px solid var(--garis); color: var(--teks);
 }
-body.philia .btn-secondary:hover, body.philia .btn-light:hover, body.philia .btn-default:hover,
-body.philia .btn-dark:hover, body.philia [class*="btn-outline-"]:hover { border-color: var(--emas); color: var(--emas); background: rgba(230,199,122,.08); }
+@media (hover: hover) { body.philia .btn-secondary:hover, body.philia .btn-light:hover, body.philia .btn-default:hover, body.philia .btn-dark:hover, body.philia [class*="btn-outline-"]:hover { border-color: var(--emas); color: var(--emas); background: rgba(230,199,122,.08); } }
 body.philia .btn-danger, body.philia .btn-outline-danger { background: transparent; border: 1px solid #e58a7a; color: #f0a99c; }
 
 body.philia .form-control, body.philia .custom-select, body.philia input[type="text"],
@@ -199,7 +201,7 @@ body.philia .badge-secondary, body.philia .badge-light, body.philia .badge-dark 
 
 body.philia .nav-tabs { border-bottom-color: var(--garis); }
 body.philia .nav-tabs .nav-link { color: var(--teks-redup); border: 1px solid transparent; font-family: var(--font-judul); font-size: .8rem; letter-spacing: .08em; }
-body.philia .nav-tabs .nav-link:hover { color: var(--emas); border-color: transparent; }
+@media (hover: hover) { body.philia .nav-tabs .nav-link:hover { color: var(--emas); border-color: transparent; } }
 body.philia .nav-tabs .nav-link.active, body.philia .nav-tabs .nav-item.show .nav-link {
   color: var(--emas); background: transparent; border-color: var(--garis) var(--garis) var(--malam-1);
 }
@@ -231,14 +233,14 @@ body.philia .ph-cari-input {
   border: 0; border-radius: 999px; padding: .5rem 1.4rem; cursor: pointer;
   background: var(--emas); color: var(--malam-1); font-family: var(--font-judul); font-size: .85rem; letter-spacing: .1em;
 }
-.ph-cari-tombol:hover { background: #f3dfa8; }
+@media (hover: hover) { .ph-cari-tombol:hover { background: #f3dfa8; } }
 .ph-cari-lanjut { max-width: 720px; margin: 1rem auto 0; padding: 1rem 1.25rem; position: absolute; left: 0; right: 0; }
 .ph-label { font-family: var(--font-judul); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teks-redup); margin-bottom: .5rem; display: flex; justify-content: space-between; }
 .ph-tutup { background: none; border: 0; color: var(--emas); cursor: pointer; padding: 0; }
 .ph-cari-pilihan { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .ph-cari-atau { padding: 0 .25rem; }
 .ph-cari-riwayat { display: flex; justify-content: space-between; padding: .25rem 0; color: var(--teks) !important; text-decoration: none !important; }
-.ph-cari-riwayat:hover { color: var(--emas) !important; }
+@media (hover: hover) { .ph-cari-riwayat:hover { color: var(--emas) !important; } }
 .slide-fade-enter-active { transition: all .25s ease; }
 .slide-fade-leave-active { transition: all .2s ease; }
 .slide-fade-enter, .slide-fade-leave-to { transform: translateY(-8px); opacity: 0; }
@@ -248,7 +250,8 @@ body.philia .ph-chip {
   display: inline-block; padding: .2rem .9rem; border: 1px solid var(--garis); border-radius: 999px;
   color: var(--teks); font-size: .95rem; text-decoration: none; cursor: pointer; background: rgba(12,17,40,.5);
 }
-body.philia .ph-chip:hover, body.philia .ph-chip.ph-aktif { border-color: var(--emas); color: var(--emas); background: rgba(230,199,122,.1); }
+body.philia .ph-chip.ph-aktif { border-color: var(--emas); color: var(--emas); background: rgba(230,199,122,.1); }
+@media (hover: hover) { body.philia .ph-chip:hover { border-color: var(--emas); color: var(--emas); background: rgba(230,199,122,.1); } }
 
 .ph-seksi { margin-top: 4rem; }
 .ph-seksi-judul { font-size: clamp(1.3rem, 3vw, 1.9rem); margin-bottom: .25rem; }
@@ -261,7 +264,8 @@ body.philia .ph-chip:hover, body.philia .ph-chip.ph-aktif { border-color: var(--
   font-family: var(--font-judul); font-size: .8rem; letter-spacing: .08em; text-align: center;
   transition: border-color .2s, background .2s, transform .2s;
 }
-.ph-topik a:hover, .ph-topik a:focus-visible { border-color: var(--garis); background: rgba(230,199,122,.06); color: var(--emas) !important; }
+.ph-topik a:focus-visible { border-color: var(--garis); background: rgba(230,199,122,.06); color: var(--emas) !important; }
+@media (hover: hover) { .ph-topik a:hover { border-color: var(--garis); background: rgba(230,199,122,.06); color: var(--emas) !important; } }
 .ph-topik img { filter: drop-shadow(0 0 8px rgba(230,199,122,.35)); }
 
 .ph-rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem; margin-top: .5rem; }
@@ -281,8 +285,8 @@ body.philia .ph-buku {
   font-size: 1rem; line-height: 1.3; color: var(--teks);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
 }
-body.philia .ph-buku:hover .ph-buku-judul { color: var(--emas); }
-body.philia .ph-buku:hover .ph-buku-sampul { box-shadow: 0 0 22px rgba(230,199,122,.45), 0 10px 24px rgba(0,0,0,.45); }
+@media (hover: hover) { body.philia .ph-buku:hover .ph-buku-judul { color: var(--emas); } }
+@media (hover: hover) { body.philia .ph-buku:hover .ph-buku-sampul { box-shadow: 0 0 22px rgba(230,199,122,.45), 0 10px 24px rgba(0,0,0,.45); } }
 
 .ph-pembaca-grup { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
 .ph-pembaca { text-align: center; padding: 1.5rem 1rem; height: 100%; }
@@ -297,7 +301,7 @@ body.philia .spinner-border { color: var(--emas) !important; }
 .ph-modal-judul { font-size: 1.1rem; margin: 0; }
 .ph-ddc { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; list-style: none; padding: 0; margin: 0; }
 .ph-ddc a { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border: 1px solid var(--garis); border-radius: 6px; color: var(--teks) !important; text-decoration: none !important; }
-.ph-ddc a:hover { border-color: var(--emas); color: var(--emas) !important; background: rgba(230,199,122,.06); }
+@media (hover: hover) { .ph-ddc a:hover { border-color: var(--emas); color: var(--emas) !important; background: rgba(230,199,122,.06); } }
 .ph-ddc-nomor { font-family: var(--font-judul); color: var(--emas); font-size: .85rem; min-width: 2.5rem; }
 @media (max-width: 575.98px) {
   .ph-rak { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -314,7 +318,7 @@ body.philia .spinner-border { color: var(--emas) !important; }
 .ph-filter .ph-label { font-size: .8rem; margin-bottom: 1rem; }
 body.philia .ph-filter .card, body.philia .ph-filter .list-group-item { background: transparent; }
 body.philia .ph-filter a { color: var(--teks); }
-body.philia .ph-filter a:hover { color: var(--emas); }
+@media (hover: hover) { body.philia .ph-filter a:hover { color: var(--emas); } }
 body.philia .ph-filter .irs--round .irs-bar, body.philia .ph-filter .irs--round .irs-from,
 body.philia .ph-filter .irs--round .irs-to, body.philia .ph-filter .irs--round .irs-single { background: var(--emas); color: var(--malam-1); }
 body.philia .ph-filter .irs--round .irs-handle { border-color: var(--emas); background: var(--malam-1); }
@@ -329,11 +333,11 @@ body.philia .ph-filter .irs--round .irs-min, body.philia .ph-filter .irs--round 
 .ph-kosong p { margin: 1rem 0 0; font-size: 1.25rem; font-style: italic; }
 
 body.philia .ph-item { padding: .25rem; transition: border-color .2s; }
-body.philia .ph-item:hover { border-color: rgba(230,199,122,.6); }
+@media (hover: hover) { body.philia .ph-item:hover { border-color: rgba(230,199,122,.6); } }
 .ph-item-sampul { border: 1px solid var(--emas); border-radius: 3px; box-shadow: 0 0 12px rgba(230,199,122,.2); margin-bottom: .75rem; }
 .ph-item-judul { font-size: 1.05rem; letter-spacing: .03em; margin: 0 0 .5rem; line-height: 1.35; }
 body.philia .ph-item-judul a { color: var(--emas); text-decoration: none; }
-body.philia .ph-item-judul a:hover { color: #f3dfa8; text-decoration: underline; }
+@media (hover: hover) { body.philia .ph-item-judul a:hover { color: #f3dfa8; text-decoration: underline; } }
 body.philia .ph-item .authors { gap: .4rem; }
 body.philia .ph-item .authors .ph-chip { font-size: .9rem; }
 body.philia .ph-item .text-secondary { color: var(--teks-redup) !important; }
@@ -369,7 +373,7 @@ body.philia .biblioPaging .pagingList a, body.philia .biblioPaging .pagingList b
   border: 1px solid var(--garis); border-radius: 3px; color: var(--teks); text-decoration: none; font-weight: 400;
 }
 body.philia .biblioPaging .pagingList b { background: var(--emas); border-color: var(--emas); color: var(--malam-1); }
-body.philia .biblioPaging .pagingList a:hover { border-color: var(--emas); color: var(--emas); }
+@media (hover: hover) { body.philia .biblioPaging .pagingList a:hover { border-color: var(--emas); color: var(--emas); } }
 body.philia .xmlResultLink { color: var(--teks-redup); }
 /* slider tahun terbit (ion.rangeSlider, semua skin) */
 body.philia .irs-bar { background: var(--emas) !important; border-color: var(--emas) !important; }
@@ -396,11 +400,11 @@ body.philia .grid-item .list-group-item { border-left: 0; border-right: 0; }
 .ph-detail { margin-top: 2.5rem; }
 .ph-detail-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .ph-detail-kiri { position: sticky; top: 1.5rem; }
-.ph-detail-sampul { padding: 1.25rem; border: 1px solid var(--garis); border-radius: 6px; background: rgba(5,8,22,.5); }
+.ph-detail-sampul { padding: 1.25rem; border: 1px solid var(--garis); border-radius: 24px; background: rgba(5,8,22,.5); }
 .ph-detail-sampul img { width: 100%; height: auto; display: block; border: 1px solid var(--emas); border-radius: 3px; box-shadow: 0 0 22px rgba(230,199,122,.3), 0 14px 30px rgba(0,0,0,.5); }
 .ph-detail-aksi { display: flex; justify-content: center; gap: .75rem; margin-top: 1rem; }
 body.philia .ph-detail-aksi a { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border: 1px solid var(--garis); border-radius: 999px; color: var(--teks); text-decoration: none; font-size: .95rem; }
-body.philia .ph-detail-aksi a:hover { border-color: var(--emas); color: var(--emas); }
+@media (hover: hover) { body.philia .ph-detail-aksi a:hover { border-color: var(--emas); color: var(--emas); } }
 body.philia .bookMarkBook.bg-success { background: var(--emas) !important; border-color: var(--emas) !important; color: var(--malam-1) !important; }
 .ph-detail-judul { font-size: clamp(1.4rem, 3.2vw, 2.1rem); line-height: 1.3; margin: .25rem 0 .5rem; }
 .ph-detail-pengarang { font-size: 1.2rem; margin: 0; }
@@ -461,7 +465,7 @@ body.philia .memberButton, body.philia input[name="logMeIn"] {
   background: var(--emas); color: var(--malam-1); border: 1px solid var(--emas); border-radius: 999px;
   font-family: var(--font-judul); letter-spacing: .1em; text-transform: uppercase;
 }
-body.philia .memberButton:hover { background: #f3dfa8; }
+@media (hover: hover) { body.philia .memberButton:hover { background: #f3dfa8; } }
 body.philia .errorBox, body.philia .alert-danger { background: rgba(120,30,30,.55) !important; color: #ffd9d2 !important; border: 1px solid #f0a99c !important; }
 
 /* halaman anggota setelah login */
@@ -501,7 +505,7 @@ body.philia #loginForm .remember { margin-top: .75rem; }
 body.philia #loginForm input[type="checkbox"] { accent-color: var(--emas); }
 body.philia .loginButton { width: 100%; margin-top: 1.25rem; padding: .6rem 1rem; cursor: pointer; background: var(--emas); color: var(--malam-1); border: 1px solid var(--emas); border-radius: 999px; font-family: var(--font-judul); letter-spacing: .1em; text-transform: uppercase; }
 body.philia .homeButton { width: 100%; margin-top: .6rem; padding: .5rem 1rem; cursor: pointer; background: transparent; color: var(--emas); border: 1px solid var(--garis); border-radius: 999px; }
-body.philia .homeButton:hover { border-color: var(--emas); }
+@media (hover: hover) { body.philia .homeButton:hover { border-color: var(--emas); } }
 
 /* --------------------------------------------------------------------------
    Gerak halus: bintang berkelip (opacity saja) dan kartu terangkat
@@ -512,8 +516,8 @@ body.philia .homeButton:hover { border-color: var(--emas); }
 }
 body.philia::before { --kelip-dari: .55; --kelip-ke: .25; animation: kelip 6s ease-in-out infinite; }
 body.philia::after { --kelip-dari: .35; --kelip-ke: .7; animation: kelip 6s ease-in-out -3s infinite; }
-body.philia .ph-buku:hover, body.philia .ph-buku:focus-visible,
-body.philia .ph-item:hover, body.philia .grid-item .card:hover { transform: translateY(-4px); }
+body.philia .ph-buku:focus-visible { transform: translateY(-4px); }
+@media (hover: hover) { body.philia .ph-buku:hover, body.philia .ph-item:hover, body.philia .grid-item .card:hover { transform: translateY(-4px); } }
 body.philia .ph-item, body.philia .grid-item .card { transition: transform .25s ease, border-color .2s; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -543,7 +547,7 @@ body.philia .border-top, body.philia .border-right, body.philia .border-bottom, 
 #cboxOverlay { background: var(--malam-1); }
 #cboxTopLeft, #cboxTopRight, #cboxBottomLeft, #cboxBottomRight, #cboxMiddleLeft, #cboxMiddleRight, #cboxTopCenter, #cboxBottomCenter { background: none; }
 #cboxContent { background: var(--malam-1); border: 1px solid var(--garis); border-radius: 6px; }
-#cboxLoadedContent { background: var(--malam-1); margin-bottom: 44px; }
+#cboxLoadedContent { background: var(--malam-1); margin-bottom: 44px; overscroll-behavior: contain; }
 #cboxTitle { bottom: 0; padding: 8px 44px; color: var(--teks-redup); font-size: .95rem; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
 #cboxClose { bottom: 8px; right: 8px; filter: invert(1); }
 
@@ -554,7 +558,7 @@ body.philia .border-top, body.philia .border-right, body.philia .border-bottom, 
 .s-chat label { display: block; }
 .s-chat input#message { width: 100%; padding: .4rem .75rem; margin-bottom: .75rem; color: var(--teks); background: rgba(5,8,22,.6); border: 1px solid var(--garis); border-radius: 4px; }
 .s-chat .btn-block { background: var(--emas); color: var(--malam-1); }
-.s-chat #log { height: 220px; overflow-y: auto; padding: .5rem; margin-bottom: .75rem; background: rgba(5,8,22,.6); border: 1px solid var(--garis); border-radius: 4px; }
+.s-chat #log { height: 220px; overflow-y: auto; overscroll-behavior: contain; padding: .5rem; margin-bottom: .75rem; background: rgba(5,8,22,.6); border: 1px solid var(--garis); border-radius: 4px; }
 .s-chat footer { color: var(--teks-redup); font-size: .85rem; margin-top: .5rem; }
 #show-pchat { position: absolute; top: .5rem; right: .75rem; cursor: pointer; color: var(--emas); }
 #show-pchat i { display: none; }
