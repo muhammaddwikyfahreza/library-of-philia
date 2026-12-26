@@ -364,6 +364,8 @@ body.philia .grid-item--menu { position: absolute; top: .5rem; right: .5rem; z-i
 body.philia .grid-item--menu .dropdown-toggle { color: var(--emas); }
 body.philia .grid-item .list-group-item { display: flex; justify-content: space-between; gap: .5rem; font-size: .9rem; }
 body.philia .grid-item .list-group-item label { color: var(--teks-redup); margin: 0; }
+/* angka panjang tanpa spasi (ISBN 13 digit) boleh patah supaya tidak keluar dari kartu sempit */
+body.philia .grid-item .list-group-item > span { min-width: 0; overflow-wrap: anywhere; }
 
 /* paginasi SLiMS (HTML dari core) */
 body.philia .biblioPaging { display: flex; justify-content: center; margin: 1.5rem 0; }
