@@ -21,6 +21,17 @@ Tema **Philia** ("Langit Para Titan") hanya mengubah tampilan untuk pengunjung (
 6. Buka situs di jendela penyamaran (incognito) untuk melihat hasilnya.
    Jika tampilan lama masih muncul, tekan Ctrl+F5.
 
+## Jika hasil pencarian masih bergaya tema lama
+
+Sebagian versi SLiMS 9 memilih tampilan daftar hasil pencarian dari berkas konfigurasi, bukan dari pilihan tema di admin. Buat berkas `/htdocs/config/template.php` berisi:
+
+```php
+<?php
+return ['theme' => 'philia', 'dir' => 'template'];
+```
+
+Hapus berkas ini bila kelak kembali ke tema lain.
+
 ## Jika "Gulungan yang Paling Dicari" kosong atau masih lama
 
 SLiMS menyimpan cache daftar koleksi. Cache akan diperbarui sendiri. Untuk memperbaruinya sekarang, hapus berkas `cache_biblio_*` di folder `/htdocs/files/cache`.
