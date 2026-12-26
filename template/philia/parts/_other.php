@@ -16,7 +16,7 @@
     </section>
 
     <?php if ($_GET['p'] !== 'show_detail') : ?>
-    <section class="container ph-seksi ph-konten">
+    <main id="isi" tabindex="-1" class="container ph-seksi ph-konten">
         <h1 class="ph-konten-judul"><?= $_GET['p'] === 'login' ? 'Masuk Pustakawan' : $page_title ?></h1>
         <div class="ph-garis ph-garis-kiri" aria-hidden="true"></div>
         <?php if ($_GET['p'] === 'librarian') : ?>
@@ -24,8 +24,8 @@
         <?php else : ?>
             <div class="ph-konten-isi"><?= $main_content ?></div>
         <?php endif; ?>
-    </section>
+    </main>
     <?php else : ?>
-        <?= $main_content ?>
+        <main id="isi" tabindex="-1"><?= $main_content ?></main>
     <?php endif; ?>
 </div>

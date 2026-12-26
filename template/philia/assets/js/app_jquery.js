@@ -108,3 +108,20 @@ $(document).ready(() => {
 $('.biblioPaging .pagingList').html(function (i, h) {
     return h.replace(/&nbsp;/g, '');
 });
+
+// Nama aksesibel untuk kontrol yang HTML-nya dari core SLiMS (tidak diubah di core).
+// Dijalankan saat load karena slider tahun dibuat oleh js/gui.js setelah DOM siap.
+$(window).on('load', function () {
+    $('.js-input-from').attr('aria-label', 'Tahun terbit dari');
+    $('.js-input-to').attr('aria-label', 'Tahun terbit sampai');
+    $('.irs-line').attr({ role: 'slider', 'aria-label': 'Rentang tahun terbit' });
+
+    // form masuk anggota: hubungkan label yang terlihat ke input, buang placeholder berbahasa Inggris
+    $('.loginInfo .fieldLabel').each(function (i) {
+        const $input = $(this).next('.login_input').find('input');
+        if (!$input.length) return;
+        const id = $input.attr('id') || 'ph-login-' + i;
+        $input.attr('id', id).removeAttr('placeholder');
+        $('<label>', { 'for': id, 'class': this.className, text: $(this).text() }).replaceAll(this);
+    });
+});

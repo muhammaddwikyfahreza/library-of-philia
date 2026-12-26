@@ -18,7 +18,8 @@
         </div>
     </section>
 
-    <section class="container ph-seksi ph-hasil-isi">
+    <main id="isi" tabindex="-1" class="container ph-seksi ph-hasil-isi">
+        <h1 class="sr-only">Hasil pencarian</h1>
         <div class="row">
             <aside class="col-lg-3 ph-filter" aria-label="Saring hasil">
                 <h2 class="ph-label">Saring berdasarkan</h2>
@@ -72,7 +73,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 </div>
 <?php if(($_SESSION['LIST_VIEW'] ?? 'list') === 'grid'): ?>
     <script>

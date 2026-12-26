@@ -9,7 +9,7 @@ if (isset($_GET['p']) && $_GET['p'] === 'visitor') {
   $imagesDisk = \SLiMS\Filesystems\Storage::images();
   include "classic.php";
   include "parts/header.php";
-  echo $main_content;
+  echo '<main id="isi" tabindex="-1">' . $main_content . '</main>';
   include __DIR__ . "/assets/js/vegas.js.php";
   echo '</body></html>';
 } else {

@@ -111,3 +111,4 @@ $request_uri = urlencode(strip_tags(urldecode($_SERVER['REQUEST_URI'])));
 
 </head>
 <body class="philia">
+<a class="ph-lewati" href="#isi">Langsung ke isi</a>

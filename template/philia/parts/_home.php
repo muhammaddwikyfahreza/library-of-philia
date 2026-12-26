@@ -23,6 +23,8 @@ $ph_topics = [
   <?php include '_search-form.php'; ?>
 </section>
 
+<main id="isi" tabindex="-1">
+<h1 class="sr-only">Beranda <?= htmlspecialchars($sysconf['library_name']) ?></h1>
 <div id="slims-home">
     <section class="container ph-seksi">
         <h2 class="ph-seksi-judul text-center">Pilih rasi yang ingin kau telusuri</h2>
@@ -71,3 +73,4 @@ $ph_topics = [
     </section>
   <?php endif; ?>
 </div>
+</main>
